@@ -2,7 +2,9 @@ package br.winxbank.sistemaclientes;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
+import br.winxbank.sistemabancario.Banco;
 import br.winxbank.sistemabancario.Cartao;
 import br.winxbank.sistemabancario.CartaoCredito;
 import br.winxbank.sistemabancario.Conta;
@@ -11,13 +13,17 @@ import br.winxbank.sistemabancario.ContaPoupanca;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
@@ -46,44 +52,323 @@ public class RegistroDeClientesTest {
 
     @Test 
     void testCadastrarCliente_1() // CPF já existente
-    {
+    {   
+        // Cliente que estará no registro
+        Cliente clienteAdicionado = mock(Cliente.class);
+        clienteAdicionado.cpf = "123.456.789-10";
+        clienteAdicionado.nome= "Jose";
+
+        // Adiciona o cliente base ao registro
+        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
+        clientes.add(clienteAdicionado);
+        reg.setClientes(clientes);
+    
+        // Simula a digitação do usuário no Scanner (nome + Enter + cpf + Enter)
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+       
+        reg.cadastrarCliente();
+
+        String esperado = "Usuario nao pode ser criado. CPF ja existente no registro.";
+
+        assertEquals(1, reg.getClientes().size());
+        assertTrue(outputStreamCaptor.toString().contains(esperado));    
 
     }
 
     @Test 
     void testCadastrarCliente_2() // Cadastro com lista vazia
     {
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+        
+        // Definindo mocks da conta a ser criada
+        Cartao cartao = mock(Cartao.class);
+        CartaoCredito cartaoCredito = mock(CartaoCredito.class);
 
+        when(cartao.getNumero()).thenReturn(12345678);
+        when(cartao.getCsv()).thenReturn(111);
+
+        when(cartaoCredito.getNumero()).thenReturn(87654321);
+        when(cartaoCredito.getCsv()).thenReturn(222);
+        when(cartaoCredito.getFatura()).thenReturn(350.00);
+
+        ContaCorrente corrente = mock(ContaCorrente.class);
+        when(corrente.getTipoDaConta()).thenReturn("Corrente");
+        when(corrente.getNumeroConta()).thenReturn(123);
+        when(corrente.getSaldo()).thenReturn(1500.50);
+        when(corrente.getCartao()).thenReturn(cartao);
+        when(corrente.getDividaDeEmprestimo()).thenReturn(0.0);
+        when(corrente.getCartaoCredito()).thenReturn(cartaoCredito);
+
+        Banco bancoMock = mock(Banco.class);
+        when(bancoMock.abrirNovaConta()).thenReturn(corrente);
+
+        try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
+            bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+
+            reg.cadastrarCliente();
+        }
+
+        // Lista com os clientes cadastrados
+        ArrayList<Cliente> novosClientes = reg.getClientes();
+
+        for(int i = 0; i < novosClientes.size(); i++){
+            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido atualizado
+                Cliente clienteCadastrado = novosClientes.get(i);
+                
+                assertEquals(1, reg.getClientes().size());
+
+                assertNotNull(clienteCadastrado);
+                assertInstanceOf(Cliente.class, clienteCadastrado);
+                assertEquals("Jose", clienteCadastrado.getNome());
+                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
+
+                assertTrue(clienteCadastrado.getContas().contains(corrente));
+
+                break;            
+            }
+        }
     }
 
     @Test 
     void testCadastrarCliente_3() // Cliente winx conta corrente
     {
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+        
+        // Definindo mocks da conta a ser criada
+        Cartao cartao = mock(Cartao.class);
+        CartaoCredito cartaoCredito = mock(CartaoCredito.class);
 
+        when(cartao.getNumero()).thenReturn(12345678);
+        when(cartao.getCsv()).thenReturn(111);
+
+        when(cartaoCredito.getNumero()).thenReturn(87654321);
+        when(cartaoCredito.getCsv()).thenReturn(222);
+        when(cartaoCredito.getFatura()).thenReturn(350.00);
+
+        ContaCorrente corrente = mock(ContaCorrente.class);
+        when(corrente.getTipoDaConta()).thenReturn("Corrente");
+        when(corrente.getNumeroConta()).thenReturn(123);
+        when(corrente.getSaldo()).thenReturn(1500000.50);
+        when(corrente.getCartao()).thenReturn(cartao);
+        when(corrente.getDividaDeEmprestimo()).thenReturn(0.0);
+        when(corrente.getCartaoCredito()).thenReturn(cartaoCredito);
+
+        Banco bancoMock = mock(Banco.class);
+        when(bancoMock.abrirNovaConta()).thenReturn(corrente);
+
+        try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
+            bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+
+            reg.cadastrarCliente();
+        }
+
+        // Lista com os clientes cadastrados
+        ArrayList<Cliente> novosClientes = reg.getClientes();
+
+        for(int i = 0; i < novosClientes.size(); i++){
+            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
+                Cliente clienteCadastrado = novosClientes.get(i);
+                
+                assertEquals(1, reg.getClientes().size());
+
+                assertNotNull(clienteCadastrado);
+                assertInstanceOf(ClienteWinx.class, clienteCadastrado);
+                assertEquals("Jose", clienteCadastrado.getNome());
+                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
+
+                assertTrue(clienteCadastrado.getContas().contains(corrente));
+
+                break;
+            }
+        }
+                
     }
 
     @Test 
     void testCadastrarCliente_4() // Cliente winx conta poupança
     {
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+        
+        // Definindo mocks da conta a ser criada
+        Cartao cartao = mock(Cartao.class);
 
+        when(cartao.getNumero()).thenReturn(12345678);
+        when(cartao.getCsv()).thenReturn(111);
+
+        ContaPoupanca poupanca = mock(ContaPoupanca.class);
+        when(poupanca.getTipoDaConta()).thenReturn("Poupanca");
+        when(poupanca.getNumeroConta()).thenReturn(123);
+        when(poupanca.getSaldo()).thenReturn(1500000.50);
+        when(poupanca.getCartao()).thenReturn(cartao);
+        when(poupanca.getDividaDeEmprestimo()).thenReturn(0.0);
+
+        Banco bancoMock = mock(Banco.class);
+        when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
+
+        try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
+            bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+
+            reg.cadastrarCliente();
+        }
+
+        // Lista com os clientes cadastrados
+        ArrayList<Cliente> novosClientes = reg.getClientes();
+
+        for(int i = 0; i < novosClientes.size(); i++){
+            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
+                Cliente clienteCadastrado = novosClientes.get(i);
+                
+                assertEquals(1, reg.getClientes().size());
+
+                assertNotNull(clienteCadastrado);
+                assertInstanceOf(ClienteWinx.class, clienteCadastrado);
+                assertEquals("Jose", clienteCadastrado.getNome());
+                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
+
+                assertTrue(clienteCadastrado.getContas().contains(poupanca));
+
+                break;
+            }
+        }
     }
 
     @Test 
     void testCadastrarCliente_5() // Cliente comum conta corrente
     {
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+        
+        // Definindo mocks da conta a ser criada
+        Cartao cartao = mock(Cartao.class);
+        CartaoCredito cartaoCredito = mock(CartaoCredito.class);
 
+        when(cartao.getNumero()).thenReturn(12345678);
+        when(cartao.getCsv()).thenReturn(111);
+
+        when(cartaoCredito.getNumero()).thenReturn(87654321);
+        when(cartaoCredito.getCsv()).thenReturn(222);
+        when(cartaoCredito.getFatura()).thenReturn(350.00);
+
+        ContaCorrente corrente = mock(ContaCorrente.class);
+        when(corrente.getTipoDaConta()).thenReturn("Corrente");
+        when(corrente.getNumeroConta()).thenReturn(123);
+        when(corrente.getSaldo()).thenReturn(1500.50);
+        when(corrente.getCartao()).thenReturn(cartao);
+        when(corrente.getDividaDeEmprestimo()).thenReturn(0.0);
+        when(corrente.getCartaoCredito()).thenReturn(cartaoCredito);
+
+        Banco bancoMock = mock(Banco.class);
+        when(bancoMock.abrirNovaConta()).thenReturn(corrente);
+
+        try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
+            bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+
+            reg.cadastrarCliente();
+        }
+
+        // Lista com os clientes cadastrados
+        ArrayList<Cliente> novosClientes = reg.getClientes();
+
+        for(int i = 0; i < novosClientes.size(); i++){
+            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
+                Cliente clienteCadastrado = novosClientes.get(i);
+                
+                assertEquals(1, reg.getClientes().size());
+
+                assertNotNull(clienteCadastrado);
+                assertInstanceOf(Cliente.class, clienteCadastrado);
+                assertEquals("Jose", clienteCadastrado.getNome());
+                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
+
+                assertTrue(clienteCadastrado.getContas().contains(corrente));
+
+                break;
+            }
+        }
     }
 
     @Test 
     void testCadastrarCliente_6() // Cliente comum conta poupança
     {
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+        
+        // Definindo mocks da conta a ser criada
+        Cartao cartao = mock(Cartao.class);
 
+        when(cartao.getNumero()).thenReturn(12345678);
+        when(cartao.getCsv()).thenReturn(111);
+
+        ContaPoupanca poupanca = mock(ContaPoupanca.class);
+        when(poupanca.getTipoDaConta()).thenReturn("Poupanca");
+        when(poupanca.getNumeroConta()).thenReturn(123);
+        when(poupanca.getSaldo()).thenReturn(1500.50);
+        when(poupanca.getCartao()).thenReturn(cartao);
+        when(poupanca.getDividaDeEmprestimo()).thenReturn(0.0);
+
+        Banco bancoMock = mock(Banco.class);
+        when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
+
+        try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
+            bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+
+            reg.cadastrarCliente();
+        }
+
+        // Lista com os clientes cadastrados
+        ArrayList<Cliente> novosClientes = reg.getClientes();
+
+        for(int i = 0; i < novosClientes.size(); i++){
+            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
+                Cliente clienteCadastrado = novosClientes.get(i);
+                
+                assertEquals(1, reg.getClientes().size());
+
+                assertNotNull(clienteCadastrado);
+                assertInstanceOf(Cliente.class, clienteCadastrado);
+                assertEquals("Jose", clienteCadastrado.getNome());
+                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
+
+                assertTrue(clienteCadastrado.getContas().contains(poupanca));
+
+                break;
+            }
+        }
     }
 
     @Test 
     void testCadastrarCliente_7() // Saldo Nan
     {
+        String entradaSimulada = "Jose\n123.456.789-10\n";
+        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
+        
+        // Definindo mocks da conta a ser criada
+        Cartao cartao = mock(Cartao.class);
 
+        when(cartao.getNumero()).thenReturn(12345678);
+        when(cartao.getCsv()).thenReturn(111);
+
+        ContaPoupanca poupanca = mock(ContaPoupanca.class);
+        when(poupanca.getTipoDaConta()).thenReturn("Poupanca");
+        when(poupanca.getNumeroConta()).thenReturn(123);
+        when(poupanca.getSaldo()).thenReturn(Double.NaN);
+        when(poupanca.getCartao()).thenReturn(cartao);
+        when(poupanca.getDividaDeEmprestimo()).thenReturn(0.0);
+
+        Banco bancoMock = mock(Banco.class);
+        when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
+
+        try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
+            bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+
+            reg.cadastrarCliente();
+        }
+
+        assertEquals(0, reg.getClientes().size());
     }
 
 
