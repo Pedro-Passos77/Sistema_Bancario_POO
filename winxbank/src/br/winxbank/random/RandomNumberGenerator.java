@@ -11,7 +11,7 @@ public class RandomNumberGenerator {
     private static HashSet<Integer> numerosCsv = new HashSet<Integer>();
     private static HashSet<Integer> numerosConta = new HashSet<Integer>();
     private static HashSet<Integer> numerosCartao = new HashSet<Integer>();
-
+    private static Random randomNum = new Random();
     /**
      * Print debug.
      */
@@ -35,7 +35,7 @@ public class RandomNumberGenerator {
      * @return
      */
     public static int gerarCsv(){
-        Random randomNum = new Random();
+        
         int random = randomNum.nextInt(100, 999);
         while (numerosCsv.contains(random)){
             random = randomNum.nextInt(100, 999);
@@ -49,7 +49,6 @@ public class RandomNumberGenerator {
      * @return
      */
     public static int gerarNumConta(){
-        Random randomNum = new Random();
         int random = randomNum.nextInt(10000, 99999);
         while (numerosConta.contains(random)){
             random = randomNum.nextInt(10000, 99999);
@@ -63,7 +62,6 @@ public class RandomNumberGenerator {
      * @return
      */
     public static int gerarNumCartao(){
-        Random randomNum = new Random();
         int random = randomNum.nextInt(1000, 9999);
         while (numerosCartao.contains(random)){
             random = randomNum.nextInt(1000, 9999);
