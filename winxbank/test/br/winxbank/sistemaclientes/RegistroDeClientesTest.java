@@ -10,6 +10,8 @@ import br.winxbank.sistemabancario.CartaoCredito;
 import br.winxbank.sistemabancario.Conta;
 import br.winxbank.sistemabancario.ContaCorrente;
 import br.winxbank.sistemabancario.ContaPoupanca;
+import br.winxbank.sistemabancario.Movimentacao;
+import br.winxbank.sistemabancario.Movimentacao.TipoDaMovimentacao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -18,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import java.io.ByteArrayInputStream;
@@ -102,23 +105,22 @@ public class RegistroDeClientesTest {
         when(corrente.getCartaoCredito()).thenReturn(cartaoCredito);
 
         Banco bancoMock = mock(Banco.class);
-        when(bancoMock.abrirNovaConta()).thenReturn(corrente);
 
         try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
             bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+            when(bancoMock.abrirNovaConta()).thenReturn(corrente);
 
             reg.cadastrarCliente();
         }
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, reg.getClientes().size());
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido atualizado
                 Cliente clienteCadastrado = novosClientes.get(i);
                 
-                assertEquals(1, reg.getClientes().size());
-
                 assertNotNull(clienteCadastrado);
                 assertInstanceOf(Cliente.class, clienteCadastrado);
                 assertEquals("Jose", clienteCadastrado.getNome());
@@ -151,35 +153,34 @@ public class RegistroDeClientesTest {
         ContaCorrente corrente = mock(ContaCorrente.class);
         when(corrente.getTipoDaConta()).thenReturn("Corrente");
         when(corrente.getNumeroConta()).thenReturn(123);
-        when(corrente.getSaldo()).thenReturn(1500000.50);
+        when(corrente.getSaldo()).thenReturn(100000.00);
         when(corrente.getCartao()).thenReturn(cartao);
         when(corrente.getDividaDeEmprestimo()).thenReturn(0.0);
         when(corrente.getCartaoCredito()).thenReturn(cartaoCredito);
 
         Banco bancoMock = mock(Banco.class);
-        when(bancoMock.abrirNovaConta()).thenReturn(corrente);
-
+        
         try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
             bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
-
+            when(bancoMock.abrirNovaConta()).thenReturn(corrente);
             reg.cadastrarCliente();
         }
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, novosClientes.size());
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
                 Cliente clienteCadastrado = novosClientes.get(i);
                 
-                assertEquals(1, reg.getClientes().size());
-
                 assertNotNull(clienteCadastrado);
                 assertInstanceOf(ClienteWinx.class, clienteCadastrado);
                 assertEquals("Jose", clienteCadastrado.getNome());
                 assertEquals("123.456.789-10", clienteCadastrado.getCpf());
 
                 assertTrue(clienteCadastrado.getContas().contains(corrente));
+                verify(corrente).setExtrato(any(Movimentacao.class));
 
                 break;
             }
@@ -202,27 +203,26 @@ public class RegistroDeClientesTest {
         ContaPoupanca poupanca = mock(ContaPoupanca.class);
         when(poupanca.getTipoDaConta()).thenReturn("Poupanca");
         when(poupanca.getNumeroConta()).thenReturn(123);
-        when(poupanca.getSaldo()).thenReturn(1500000.50);
+        when(poupanca.getSaldo()).thenReturn(100000.00);
         when(poupanca.getCartao()).thenReturn(cartao);
-        when(poupanca.getDividaDeEmprestimo()).thenReturn(0.0);
+        when(poupanca.getDividaDeEmprestimo()).thenReturn(0.0);        
 
         Banco bancoMock = mock(Banco.class);
-        when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
 
         try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
             bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+            when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
 
             reg.cadastrarCliente();
         }
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, reg.getClientes().size());
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
                 Cliente clienteCadastrado = novosClientes.get(i);
-                
-                assertEquals(1, reg.getClientes().size());
 
                 assertNotNull(clienteCadastrado);
                 assertInstanceOf(ClienteWinx.class, clienteCadastrado);
@@ -230,6 +230,8 @@ public class RegistroDeClientesTest {
                 assertEquals("123.456.789-10", clienteCadastrado.getCpf());
 
                 assertTrue(clienteCadastrado.getContas().contains(poupanca));
+                verify(poupanca).setExtrato(any(Movimentacao.class));
+                verify(poupanca).setInformeRendimento(any(Movimentacao.class));
 
                 break;
             }
@@ -256,28 +258,27 @@ public class RegistroDeClientesTest {
         ContaCorrente corrente = mock(ContaCorrente.class);
         when(corrente.getTipoDaConta()).thenReturn("Corrente");
         when(corrente.getNumeroConta()).thenReturn(123);
-        when(corrente.getSaldo()).thenReturn(1500.50);
+        when(corrente.getSaldo()).thenReturn(99999.99);
         when(corrente.getCartao()).thenReturn(cartao);
         when(corrente.getDividaDeEmprestimo()).thenReturn(0.0);
         when(corrente.getCartaoCredito()).thenReturn(cartaoCredito);
 
         Banco bancoMock = mock(Banco.class);
-        when(bancoMock.abrirNovaConta()).thenReturn(corrente);
 
         try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
             bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+            when(bancoMock.abrirNovaConta()).thenReturn(corrente);
 
             reg.cadastrarCliente();
         }
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, reg.getClientes().size());
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
                 Cliente clienteCadastrado = novosClientes.get(i);
-                
-                assertEquals(1, reg.getClientes().size());
 
                 assertNotNull(clienteCadastrado);
                 assertInstanceOf(Cliente.class, clienteCadastrado);
@@ -285,6 +286,7 @@ public class RegistroDeClientesTest {
                 assertEquals("123.456.789-10", clienteCadastrado.getCpf());
 
                 assertTrue(clienteCadastrado.getContas().contains(corrente));
+                verify(corrente).setExtrato(any(Movimentacao.class));
 
                 break;
             }
@@ -306,35 +308,35 @@ public class RegistroDeClientesTest {
         ContaPoupanca poupanca = mock(ContaPoupanca.class);
         when(poupanca.getTipoDaConta()).thenReturn("Poupanca");
         when(poupanca.getNumeroConta()).thenReturn(123);
-        when(poupanca.getSaldo()).thenReturn(1500.50);
+        when(poupanca.getSaldo()).thenReturn(99999.99);
         when(poupanca.getCartao()).thenReturn(cartao);
         when(poupanca.getDividaDeEmprestimo()).thenReturn(0.0);
 
         Banco bancoMock = mock(Banco.class);
-        when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
 
         try (MockedStatic<Banco> bancoStatic = mockStatic(Banco.class)) {
             bancoStatic.when(Banco::getInstancia).thenReturn(bancoMock);
+            when(bancoMock.abrirNovaConta()).thenReturn(poupanca);
 
             reg.cadastrarCliente();
         }
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, reg.getClientes().size());
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
                 Cliente clienteCadastrado = novosClientes.get(i);
                 
-                assertEquals(1, reg.getClientes().size());
-
                 assertNotNull(clienteCadastrado);
                 assertInstanceOf(Cliente.class, clienteCadastrado);
                 assertEquals("Jose", clienteCadastrado.getNome());
                 assertEquals("123.456.789-10", clienteCadastrado.getCpf());
 
                 assertTrue(clienteCadastrado.getContas().contains(poupanca));
-
+                verify(poupanca).setExtrato(any(Movimentacao.class));
+                verify(poupanca).setInformeRendimento(any(Movimentacao.class));
                 break;
             }
         }
@@ -703,15 +705,21 @@ public class RegistroDeClientesTest {
     @Test 
     void testPrintarListaDeClientes_1() // Lista vazia
     {
-        reg.printarListaDeClientes();
+        RegistroDeClientes regSpy = spy(reg);
+        
+        regSpy.printarListaDeClientes();
+
         String esperado = "------------------ Clientes --------------------";
         assertEquals(esperado, outputStreamCaptor.toString().trim());
+
 
     }
 
     @Test 
     void testPrintarListaDeClientes_2() // Lista com um cliente winx
-    {
+    {   
+        RegistroDeClientes regSpy = spy(reg);
+
         ClienteWinx clientWinxMock = mock(ClienteWinx.class);
         when(clientWinxMock.getNome()).thenReturn("João");
         when(clientWinxMock.getCpf()).thenReturn("123.456.789-10");
@@ -720,9 +728,9 @@ public class RegistroDeClientesTest {
         // Adiciona o cliente base ao registro
         ArrayList<Cliente> clientes = new ArrayList<Cliente>();
         clientes.add(clientWinxMock);
-        reg.setClientes(clientes);
+        regSpy.setClientes(clientes);
 
-        reg.printarListaDeClientes();
+        regSpy.printarListaDeClientes();
 
         String esperado = "------------------ Clientes --------------------\n" +
         "Nome: João | CPF: 123.456.789-10 | Pontos por compra: 10\n" +
@@ -730,11 +738,15 @@ public class RegistroDeClientesTest {
         "------------------------------------------------";
 
         assertEquals(esperado, outputStreamCaptor.toString().replace("\r\n", "\n").trim());
+        verify(regSpy).visualizarContas(any(Cliente.class));
+
     }
 
     @Test 
     void testPrintarListaDeClientes_3() // Lista com um cliente comum
     {
+        RegistroDeClientes regSpy = spy(reg);
+
         Cliente clientWinxMock = mock(Cliente.class);
         when(clientWinxMock.getNome()).thenReturn("João");
         when(clientWinxMock.getCpf()).thenReturn("123.456.789-10");
@@ -742,9 +754,9 @@ public class RegistroDeClientesTest {
         // Adiciona o cliente base ao registro
         ArrayList<Cliente> clientes = new ArrayList<Cliente>();
         clientes.add(clientWinxMock);
-        reg.setClientes(clientes);
+        regSpy.setClientes(clientes);
 
-        reg.printarListaDeClientes();
+        regSpy.printarListaDeClientes();
         
         String esperado = "------------------ Clientes --------------------\n" +
         "Nome: João| CPF: 123.456.789-10\n" +
@@ -752,23 +764,27 @@ public class RegistroDeClientesTest {
         "------------------------------------------------";
 
         assertEquals(esperado.trim(), outputStreamCaptor.toString().replace("\r\n", "\n").trim());
+        verify(regSpy).visualizarContas(any(Cliente.class));
     }
 
     @Test 
     void testPrintarListaDeClientes_4() // Lista com Cliente de outra classe base
     {
+        RegistroDeClientes regSpy = spy(reg);
+
         // Cliente que estará no registro
         Cliente clienteAdicionado = new ClienteDiferente("João", "123.4556.789-10") {};
 
         // Adiciona o cliente base ao registro
         ArrayList<Cliente> clientes = new ArrayList<Cliente>();
         clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
+        regSpy.setClientes(clientes);
         
-        reg.printarListaDeClientes();
+        regSpy.printarListaDeClientes();
         String esperado = "------------------ Clientes --------------------" +
         "\n------------------------------------------------" ;
         assertEquals(esperado, outputStreamCaptor.toString().replace("\r\n", "\n").trim());
+        verify(regSpy).visualizarContas(any(Cliente.class));
 
     }
 
@@ -783,7 +799,9 @@ public class RegistroDeClientesTest {
 
     @Test 
     void testVisualizarDetalhesDoCliente_2() // Cliente winx encontrado
-    {
+    {   
+        RegistroDeClientes regSpy = spy(reg);
+
         ClienteWinx clientWinxMock = mock(ClienteWinx.class);
         when(clientWinxMock.getNome()).thenReturn("João");
         when(clientWinxMock.getCpf()).thenReturn("123.456.789-10");
@@ -793,14 +811,15 @@ public class RegistroDeClientesTest {
         // Adiciona o cliente base ao registro
         ArrayList<Cliente> clientes = new ArrayList<Cliente>();
         clientes.add(clientWinxMock);
-        reg.setClientes(clientes);
 
-        reg.visualizarDetalhesDoCliente("123.456.789-10");
+        regSpy.setClientes(clientes);
+        regSpy.visualizarDetalhesDoCliente("123.456.789-10");
 
         String esperado = "Nome: João | CPF: 123.456.789-10 | Pontos por compra: 10\n" +
         "Contas:\n";
 
         assertEquals(esperado.trim(), outputStreamCaptor.toString().replace("\r\n", "\n").trim());
+        verify(regSpy).visualizarContas(any(Cliente.class));
     }
 
     @Test 
@@ -827,6 +846,8 @@ public class RegistroDeClientesTest {
     @Test 
     void testVisualizarDetalhesDoCliente_4() // Cliente comum encontrado
     {
+        RegistroDeClientes regSpy = spy(reg);
+
         Cliente clientMock = mock(Cliente.class);
         when(clientMock.getNome()).thenReturn("João");
         when(clientMock.getCpf()).thenReturn("123.456.789-10");
@@ -835,15 +856,15 @@ public class RegistroDeClientesTest {
         // Adiciona o cliente base ao registro
         ArrayList<Cliente> clientes = new ArrayList<Cliente>();
         clientes.add(clientMock);
-        reg.setClientes(clientes);
 
-        reg.visualizarDetalhesDoCliente("123.456.789-10");
+        regSpy.setClientes(clientes);
+        regSpy.visualizarDetalhesDoCliente("123.456.789-10");
 
         String esperado = "Nome: João| CPF: 123.456.789-10\n" +
         "Contas:\n";
         
         assertEquals(esperado.trim(), outputStreamCaptor.toString().replace("\r\n", "\n").trim());
-
+        verify(regSpy).visualizarContas(any(Cliente.class));
     }
 
     @Test 
