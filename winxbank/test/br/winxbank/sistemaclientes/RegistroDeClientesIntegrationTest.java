@@ -8,15 +8,12 @@ import br.winxbank.sistemabancario.CartaoCredito;
 import br.winxbank.sistemabancario.Conta;
 import br.winxbank.sistemabancario.ContaCorrente;
 import br.winxbank.sistemabancario.ContaPoupanca;
+import br.winxbank.sistemabancario.Movimentacao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -29,13 +26,6 @@ public class RegistroDeClientesIntegrationTest {
     RegistroDeClientes reg;
     PrintStream standardOut = System.out;
     ByteArrayOutputStream outputStreamCaptor;
-    
-    // Classe para testes em que o cliente não é da classe Cliente ou ClienteWinx
-    private class ClienteDiferente extends Cliente {
-        public ClienteDiferente(String nome, String cpf) {
-            super(nome, cpf);
-        }
-    }
     
     private InputStream criarInputStreamLinhaALinha(String texto) {
     byte[] dados = texto.getBytes(StandardCharsets.UTF_8);
@@ -76,123 +66,40 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testCadastrarCliente_1() // CPF já existente
-    {   
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-    
-        // Simula a digitação do usuário no Scanner (nome + Enter + cpf + Enter)
-        String entradaSimulada = "Jose\n123.456.789-10\n";
-        System.setIn(new ByteArrayInputStream(entradaSimulada.getBytes(StandardCharsets.UTF_8)));
-       
-        reg.cadastrarCliente();
-
-        String esperado = "Usuario nao pode ser criado. CPF ja existente no registro.";
-
-        assertEquals(1, reg.getClientes().size());
-        assertTrue(outputStreamCaptor.toString().contains(esperado));    
-
-    }
-
-    @Test 
-    void testCadastrarCliente_2() // Cadastro com lista vazia
+    void integrationTestCadastrarCliente_1() // Cliente winx conta poupança
+    // Testa integração com as classes Cliente, Conta, Banco, ClienteWinx, Movimentacao, ContaPoupança, Cartao
     {
-        String entradaSimulada = "Jose\n123.456.789-10\n2\n150000.50\n";
-        System.setIn(criarInputStreamLinhaALinha(entradaSimulada));
-                
-        reg.cadastrarCliente();
-
-        // Lista com os clientes cadastrados
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        for(int i = 0; i < novosClientes.size(); i++){
-            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido atualizado
-                Cliente clienteCadastrado = novosClientes.get(i);
-                
-                assertEquals(1, reg.getClientes().size());
-
-                assertNotNull(clienteCadastrado);
-                assertInstanceOf(Cliente.class, clienteCadastrado);
-                assertEquals("Jose", clienteCadastrado.getNome());
-                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
-
-                assertEquals(1, clienteCadastrado.getContas().size());
-                Conta contaCriada = clienteCadastrado.getContas().get(0);
-                assertInstanceOf(ContaPoupanca.class, contaCriada);
-                assertEquals(150000.50, contaCriada.getSaldo(), 0.001);
-                assertNotNull(contaCriada.getCartao());;
-
-                break;            
-            }
-        }
-    }
-
-    @Test 
-    void testCadastrarCliente_3() // Cliente winx conta corrente
-    {
-        String entradaSimulada = "Jose\n123.456.789-10\n1\n15000000.50\n";
+        String entradaSimulada = "Jose\n123.456.789-10\n2\n100000.00\n";
         System.setIn(criarInputStreamLinhaALinha(entradaSimulada));
         
         reg.cadastrarCliente();
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, reg.getClientes().size()); // 1 Cliente foi cadastrado
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
                 Cliente clienteCadastrado = novosClientes.get(i);
                 
-                assertEquals(1, reg.getClientes().size());
-
-                assertNotNull(clienteCadastrado);
-                assertInstanceOf(ClienteWinx.class, clienteCadastrado);
+                assertNotNull(clienteCadastrado); // O cliente cadastrado não é nulo
+                assertInstanceOf(ClienteWinx.class, clienteCadastrado); // O cliente cadastrado é ClienteWinx
                 assertEquals("Jose", clienteCadastrado.getNome());
                 assertEquals("123.456.789-10", clienteCadastrado.getCpf());
 
-                assertEquals(1, clienteCadastrado.getContas().size());
+                assertEquals(1, clienteCadastrado.getContas().size()); // Uma conta foi adicionada através do Banco
                 Conta contaCriada = clienteCadastrado.getContas().get(0);
-                assertInstanceOf(ContaCorrente.class, contaCriada);
-                assertEquals(15000000.50, contaCriada.getSaldo(), 0.001);
-                assertNotNull(contaCriada.getCartao());;
+                assertInstanceOf(ContaPoupanca.class, contaCriada); // A conta adicionada é ContaPoupanca
+                assertEquals(100000.00, contaCriada.getSaldo(), 0.001);
 
-                break;    
-            }
-        }
-                
-    }
+                assertNotNull(contaCriada.getCartao()); // Um cartão foi criado
+                assertInstanceOf(Cartao.class, contaCriada.getCartao()); // O cartão é da classe Cartao
 
-    @Test 
-    void testCadastrarCliente_4() // Cliente winx conta poupança
-    {
-        String entradaSimulada = "Jose\n123.456.789-10\n2\n15000000.50\n";
-        System.setIn(criarInputStreamLinhaALinha(entradaSimulada));
-        
-        reg.cadastrarCliente();
+                ArrayList<Movimentacao> informeRendimentoCriado = ((ContaPoupanca)contaCriada).getInformeRendimento();
+                assertEquals(1, informeRendimentoCriado.size());
 
-        // Lista com os clientes cadastrados
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        for(int i = 0; i < novosClientes.size(); i++){
-            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
-                Cliente clienteCadastrado = novosClientes.get(i);
-                
-                assertEquals(1, reg.getClientes().size());
-
-                assertNotNull(clienteCadastrado);
-                assertInstanceOf(ClienteWinx.class, clienteCadastrado);
-                assertEquals("Jose", clienteCadastrado.getNome());
-                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
-
-                assertEquals(1, clienteCadastrado.getContas().size());
-                Conta contaCriada = clienteCadastrado.getContas().get(0);
-                assertInstanceOf(ContaPoupanca.class, contaCriada);
-                assertEquals(15000000.50, contaCriada.getSaldo(), 0.001);
-                assertNotNull(contaCriada.getCartao());;
+                Movimentacao movimentoCriado = informeRendimentoCriado.get(0);
+                assertNotNull(movimentoCriado);
 
                 break;    
             }
@@ -200,32 +107,38 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testCadastrarCliente_5() // Cliente comum conta corrente
+    void integrationTestCadastrarCliente_2() // Cliente conta corrente
+    // Testa integração com as classes Cliente, Conta, Banco, Cliente, ContaCorrente, Cartao, CartaoCredito
     {
-        String entradaSimulada = "Jose\n123.456.789-10\n1\n150.50\n";
+        String entradaSimulada = "Jose\n123.456.789-10\n1\n99999.99\n";
         System.setIn(criarInputStreamLinhaALinha(entradaSimulada));
         
         reg.cadastrarCliente();
 
         // Lista com os clientes cadastrados
         ArrayList<Cliente> novosClientes = reg.getClientes();
+        assertEquals(1, reg.getClientes().size()); // 1 Cliente foi cadastrado
 
         for(int i = 0; i < novosClientes.size(); i++){
             if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
                 Cliente clienteCadastrado = novosClientes.get(i);
                 
-                assertEquals(1, reg.getClientes().size());
-
-                assertNotNull(clienteCadastrado);
-                assertInstanceOf(Cliente.class, clienteCadastrado);
+                assertNotNull(clienteCadastrado); // O cliente cadastrado não é nulo
+                assertInstanceOf(Cliente.class, clienteCadastrado); // O cliente cadastrado é ClienteWinx
                 assertEquals("Jose", clienteCadastrado.getNome());
                 assertEquals("123.456.789-10", clienteCadastrado.getCpf());
 
-                assertEquals(1, clienteCadastrado.getContas().size());
+                assertEquals(1, clienteCadastrado.getContas().size()); // Uma conta foi adicionada através do Banco
                 Conta contaCriada = clienteCadastrado.getContas().get(0);
-                assertInstanceOf(ContaCorrente.class, contaCriada);
-                assertEquals(150.50, contaCriada.getSaldo(), 0.001);
-                assertNotNull(contaCriada.getCartao());;
+                assertInstanceOf(ContaCorrente.class, contaCriada); // A conta adicionada é ContaCorrente
+                assertEquals(99999.99, contaCriada.getSaldo(), 0.001);
+
+                assertNotNull(contaCriada.getCartao()); // Um cartão foi criado
+                assertInstanceOf(Cartao.class, contaCriada.getCartao()); // O cartão é da classe Cartao
+
+                assertNotNull(((ContaCorrente)contaCriada).getCartaoCredito()); // Um cartão de crédito foi criado
+                assertInstanceOf(CartaoCredito.class, ((ContaCorrente)contaCriada).getCartaoCredito()); // O cartão é da classe CartaoCredito
+
 
                 break;    
             }
@@ -233,93 +146,8 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testCadastrarCliente_6() // Cliente comum conta poupança
+    void integrationTestAtualizarCliente_1() throws Exception // Cliente encontrado 
     {
-        String entradaSimulada = "Jose\n123.456.789-10\n2\n150.50\n";
-        System.setIn(criarInputStreamLinhaALinha(entradaSimulada));
-        
-        reg.cadastrarCliente();
-
-        // Lista com os clientes cadastrados
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        for(int i = 0; i < novosClientes.size(); i++){
-            if(novosClientes.get(i).cpf.equals("123.456.789-10")){ // Se for o cliente que deve ter sido cadastrado
-                Cliente clienteCadastrado = novosClientes.get(i);
-                
-                assertEquals(1, reg.getClientes().size());
-
-                assertNotNull(clienteCadastrado);
-                assertInstanceOf(Cliente.class, clienteCadastrado);
-                assertEquals("Jose", clienteCadastrado.getNome());
-                assertEquals("123.456.789-10", clienteCadastrado.getCpf());
-
-                assertEquals(1, clienteCadastrado.getContas().size());
-                Conta contaCriada = clienteCadastrado.getContas().get(0);
-                assertInstanceOf(ContaPoupanca.class, contaCriada);
-                assertEquals(150.50, contaCriada.getSaldo(), 0.001);
-                assertNotNull(contaCriada.getCartao());;
-
-                break;    
-            }
-        }
-    }
-
-    @Test 
-    void testCadastrarCliente_7() // Saldo Nan
-    {
-        String entradaSimulada = "Jose\n123.456.789-10\n1\nNaN\n";
-        System.setIn(criarInputStreamLinhaALinha(entradaSimulada));
-
-        reg.cadastrarCliente();
-        assertEquals(0, reg.getClientes().size());
-    }
-
-
-    @Test 
-    void testAtualizarCliente_1() throws Exception // Sem clientes 
-    {
-        // Cliente que deverá ser atualizado
-        Cliente clienteAtualizar = new Cliente("Maria", "109.876.543-21");
-
-        reg.atualizarCliente(clienteAtualizar);
-
-        // Pega a lista de clientes após a atualização
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        assertEquals(0, novosClientes.size()); // Verifica que continua sem clientes 
-    }   
-
-    @Test 
-    void testAtualizarCliente_2() throws Exception // Cliente não encontrado 
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
-
-        // Cliente que deverá ser atualizado
-        Cliente clienteAtualizar = new Cliente("Maria", "109.876.543-21");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-
-        reg.atualizarCliente(clienteAtualizar);
-
-        // Pega a lista de clientes após a atualização
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        for(int i = 0; i < novosClientes.size(); i++){
-            if(novosClientes.get(i).cpf.equals(clienteAdicionado.cpf)){ // Se for o cliente original
-                assertEquals(clienteAdicionado.nome, novosClientes.get(i).nome); // Verifica que o nome não foi atualizado
-            }
-        }
-    }   
-
-    @Test 
-    void testAtualizarCliente_3() throws Exception // Cliente encontrado 
-    {
-        // Cliente que estará no registro
         // Cliente que estará no registro
         Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
 
@@ -344,43 +172,7 @@ public class RegistroDeClientesIntegrationTest {
     }   
 
     @Test 
-    void testRemoverCliente_1() // Sem clientes 
-    {
-        // Cliente que deverá ser apagado
-        Cliente clienteApagar = new Cliente("Maria", "109.876.543-21");
-
-        reg.removerCliente(clienteApagar);
-
-        // Pega a lista de clientes após a atualização
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        assertEquals(0, novosClientes.size()); // Verifica que continua sem clientes 
-    }   
-
-    @Test 
-    void testRemoverCliente_2() // Cliente não encontrado 
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
-
-        // Cliente que deverá ser removido
-        Cliente clienteApagar = new Cliente("Maria", "109.876.543-21");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-
-        reg.removerCliente(clienteApagar);
-
-        // Pega a lista de clientes após a atualização
-        ArrayList<Cliente> novosClientes = reg.getClientes();
-
-        assertEquals(clientes, novosClientes); // A lista de clientes não deve ter sido modificada
-    }   
-
-    @Test 
-    void testRemoverCliente_3() // Cliente encontrado 
+    void integrationTestRemoverCliente_1() // Cliente encontrado 
     {
         // Cliente que estará no registro
         Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
@@ -399,52 +191,9 @@ public class RegistroDeClientesIntegrationTest {
 
     }   
 
-    @Test 
-    void testChecarCpf_2() // Cliente não encontrado
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-
-        boolean resultado = reg.checarCpf("109.876.543-21");
-
-        assertFalse(resultado); // Verifica que o cpf não existe
-
-    }
 
     @Test 
-    void testChecarCpf_3() // Cliente encontrado
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-
-        boolean resultado = reg.checarCpf("123.456.789-10");
-
-        assertTrue(resultado); // Verifica que o cpf existe
-
-    }
-
-    @Test 
-    void testVisualizarContas_1() // Cliente sem conta cadastrada
-    {
-        Cliente cliente = new Cliente("Jose", "123.456.789-10");
-
-        reg.visualizarContas(cliente);
-
-        assertEquals("", outputStreamCaptor.toString());
-    }
-
-    @Test 
-    void testVisualizarContas_2() // Cliente com conta poupança
+    void integrationTestVisualizarContas_1() // Cliente com conta poupança
     {
         Cliente cliente = new Cliente("João", "123.456.789-10");
         Cartao cartao = new Cartao(12345678, 111);
@@ -461,7 +210,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testVisualizarContas_3() // Cliente com conta corrente
+    void integrationTestVisualizarContas_2() // Cliente com conta corrente
     {
         Cliente cliente = new Cliente("João", "123.456.789-10");
         Cartao cartao = new Cartao(12345678, 111);
@@ -482,23 +231,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testRetornarCliente_3() // Cliente não encontrado
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-
-        Cliente clienteRetornado = reg.retornarCliente("109.876.543-21");
-        assertNull(clienteRetornado);
-
-    }
-
-    @Test 
-    void testRetornarCliente_4() // Cliente encontrado
+    void integrationTestRetornarCliente_4() // Cliente encontrado
     {
         // Cliente que estará no registro
         Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
@@ -514,7 +247,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testPrintarListaDeClientes_2() // Lista com um cliente winx
+    void integrationTestPrintarListaDeClientes_2() // Lista com um cliente winx
     {
         ClienteWinx clientWinx = new ClienteWinx("João", "123.456.789-10", 10);
 
@@ -534,7 +267,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testPrintarListaDeClientes_3() // Lista com um cliente comum
+    void integrationTestPrintarListaDeClientes_3() // Lista com um cliente comum
     {
         Cliente client = new Cliente("João", "123.456.789-10");
 
@@ -554,25 +287,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testPrintarListaDeClientes_4() // Lista com Cliente de outra classe base
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new ClienteDiferente("João", "123.4556.789-10") {};
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-        
-        reg.printarListaDeClientes();
-        String esperado = "------------------ Clientes --------------------" +
-        "\n------------------------------------------------" ;
-        assertEquals(esperado, outputStreamCaptor.toString().replace("\r\n", "\n").trim());
-
-    }
-
-    @Test 
-    void testVisualizarDetalhesDoCliente_2() // Cliente winx encontrado
+    void integrationTestVisualizarDetalhesDoCliente_1() // Cliente winx encontrado
     {
         ClienteWinx clientWinx = new ClienteWinx("João", "123.456.789-10", 10);
 
@@ -590,24 +305,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void testVisualizarDetalhesDoCliente_3() // Cliente winx não encontrado
-    {
-        ClienteWinx clientWinx = new ClienteWinx("João", "123.456.789-10", 10);
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clientWinx);
-        reg.setClientes(clientes);
-
-        reg.visualizarDetalhesDoCliente("109.876.543-21");
-
-        String esperado = "";
-
-        assertEquals(esperado.trim(), outputStreamCaptor.toString().replace("\r\n", "\n").trim());
-    }   
-
-    @Test 
-    void testVisualizarDetalhesDoCliente_4() // Cliente comum encontrado
+    void integrationTestVisualizarDetalhesDoCliente_2() // Cliente comum encontrado
     {
         Cliente client = new Cliente("João", "123.456.789-10");
 
@@ -625,40 +323,4 @@ public class RegistroDeClientesIntegrationTest {
 
     }
 
-    @Test 
-    void testVisualizarDetalhesDoCliente_5() // Cliente comum não encontrado
-    {
-        
-        Cliente client = new Cliente("João", "123.456.789-10");
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(client);
-        reg.setClientes(clientes);
-
-        reg.visualizarDetalhesDoCliente("109.876.543-21");
-
-        String esperado = "";
-
-        assertEquals(esperado.trim(), outputStreamCaptor.toString().replace("\r\n", "\n").trim());
-    }
-
-    @Test 
-    void testVisualizarDetalhesDoCliente_6() // Cliente de outra classe base
-    {
-        // Cliente que estará no registro
-        Cliente clienteAdicionado = new ClienteDiferente("João", "123.4556.789-10") {};
-
-        // Adiciona o cliente base ao registro
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        clientes.add(clienteAdicionado);
-        reg.setClientes(clientes);
-
-        reg.visualizarDetalhesDoCliente("123.456.789-10");
-
-        String esperado = "";
-
-        assertEquals(esperado.trim(), outputStreamCaptor.toString().replace("\r\n", "\n").trim());
-
-    }
 }
