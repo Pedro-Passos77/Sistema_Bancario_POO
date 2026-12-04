@@ -13,6 +13,7 @@ import br.winxbank.sistemabancario.Movimentacao;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -191,6 +192,21 @@ public class RegistroDeClientesIntegrationTest {
 
     }   
 
+    @Test 
+    void integrationTestChecarCpf_1() // Cliente encontrado
+    {
+        // Cliente que estará no registro
+        Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
+
+        // Adiciona o cliente base ao registro
+        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
+        clientes.add(clienteAdicionado);
+        reg.setClientes(clientes);
+
+        boolean resultado = reg.checarCpf("123.456.789-10");
+
+        assertTrue(resultado); // Verifica que o cpf existe
+    }
 
     @Test 
     void integrationTestVisualizarContas_1() // Cliente com conta poupança
@@ -231,7 +247,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void integrationTestRetornarCliente_4() // Cliente encontrado
+    void integrationTestRetornarCliente_1() // Cliente encontrado
     {
         // Cliente que estará no registro
         Cliente clienteAdicionado = new Cliente("Jose", "123.456.789-10");
@@ -247,7 +263,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void integrationTestPrintarListaDeClientes_2() // Lista com um cliente winx
+    void integrationTestPrintarListaDeClientes_1() // Lista com um cliente winx
     {
         ClienteWinx clientWinx = new ClienteWinx("João", "123.456.789-10", 10);
 
@@ -267,7 +283,7 @@ public class RegistroDeClientesIntegrationTest {
     }
 
     @Test 
-    void integrationTestPrintarListaDeClientes_3() // Lista com um cliente comum
+    void integrationTestPrintarListaDeClientes_2() // Lista com um cliente comum
     {
         Cliente client = new Cliente("João", "123.456.789-10");
 

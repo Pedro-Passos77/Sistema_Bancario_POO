@@ -11,7 +11,6 @@ import br.winxbank.sistemabancario.Conta;
 import br.winxbank.sistemabancario.ContaCorrente;
 import br.winxbank.sistemabancario.ContaPoupanca;
 import br.winxbank.sistemabancario.Movimentacao;
-import br.winxbank.sistemabancario.Movimentacao.TipoDaMovimentacao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
