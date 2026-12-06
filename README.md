@@ -2,27 +2,40 @@
 
 ## Entrega 2
 
-[Relatório original no Google Docs](https://docs.google.com/document/d/16rnFLodW5CMxpwBVKa0nTKB3ziT6-QD5UEKVMNilpcw/edit)
+[Relatório da entrega no Google Docs](https://docs.google.com/document/d/16rnFLodW5CMxpwBVKa0nTKB3ziT6-QD5UEKVMNilpcw)
 
-[Relatório original em PDF](entrega2/Grupo7-Entrega2.pdf) · [Versão editável do relatório original](entrega2/Grupo7-Entrega2.odt) · [Requisitos de qualidade](entrega2/qualidade.md) · [Relatório original de testes e inspeção](entrega2/relatorio.md)
+[Relatório de testes](https://docs.google.com/document/d/1SkjH0Ri0cTIRSyWG6qVwLUlsbGpjotKei08JMZd7R1M)
 
-**Verificação atual:** [resultados separados por participante](entrega2/verificacao-integracao.md). Os arquivos do registro e o `pom.xml` da branch do Nick foram restaurados. Os relatórios e as evidências históricas abaixo foram preservados e correspondem ao commit [`aa0cf8a`](https://github.com/Pedro-Passos77/Sistema_Bancario_POO/tree/aa0cf8a).
+**Classes sob teste e correções:** 
+Pedro:
+Classe testada: [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) 
+Classe corrigida (SonarQube) - [Cliente.java](winxbank/src/br/winxbank/sistemaclientes/Cliente.java) 
 
-**Classes sob teste e correções:** [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) · [RegistroDeClientes.java](winxbank/src/br/winxbank/sistemaclientes/RegistroDeClientes.java) · [Cliente.java](winxbank/src/br/winxbank/sistemaclientes/Cliente.java) · [Banco.java](winxbank/src/br/winxbank/sistemabancario/Banco.java) · [RandomNumberGenerator.java](winxbank/src/br/winxbank/random/RandomNumberGenerator.java)
+Nick:
+Classe testada: [RegistroDeClientes.java](winxbank/src/br/winxbank/sistemaclientes/RegistroDeClientes.java) 
+Classes corrigidas (SonarQube): [Banco.java](winxbank/src/br/winxbank/sistemabancario/Banco.java)  e [RandomNumberGenerator.java](winxbank/src/br/winxbank/random/RandomNumberGenerator.java)
 
-**Responsabilidades.** Pedro Passos Farias responde por CartaoCredito, pela compra no crédito e pela análise de RandomNumberGenerator. Nick Correa responde por RegistroDeClientes, pelo saque recusado e pela análise de Cliente. A divisão indica quem apresenta cada resultado; os commits originais identificam quem alterou o código.
+**Testes Unitários**
+[CartaoCreditoTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoTest.java) · [CartaoLimitesTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoLimitesTest.java)
 
-**Integração do cartão:** [CartaoCreditoIntegrationTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoIntegrationTest.java). **Evidências:** [desempenho](entrega2/evidencias/desempenho.txt) · [SHA-256 dos fontes e testes](entrega2/evidencias/integridade-fontes.json).
+[RegistroDeClientesTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesTest.java)
 
-**Testes:** [CartaoCreditoTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoTest.java) · [CartaoLimitesTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoLimitesTest.java) · [RegistroDeClientesIntegrationTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesIntegrationTest.java) · [RegistroDeClientesTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesTest.java)
+**Testes de Integração**
+[CartaoCreditoIntegrationTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoIntegrationTest.java)
+Evidências: [desempenho](entrega2/evidencias/desempenho.txt) · [SHA-256 dos fontes e testes](entrega2/evidencias/integridade-fontes.json).
 
-**Execução e dados:** [medir.py](entrega2/medir.py) · [Arestas.java](entrega2/Arestas.java) · [sistema.py](entrega2/sistema.py) · [pom.xml](winxbank/pom.xml) · [banco.txt](fixtures/compra/banco.txt) · [clientes.json](fixtures/compra/clientes.json) · [mesAtual.txt](fixtures/compra/mesAtual.txt)
+[RegistroDeClientesIntegrationTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesIntegrationTest.java)
 
-**Resultados históricos:** [junit.txt](entrega2/evidencias/junit.txt) · [TEST-junit-jupiter.xml](entrega2/evidencias/junit/TEST-junit-jupiter.xml) · [e2e-compra.txt](entrega2/evidencias/e2e-compra.txt) · [e2e-saque.txt](entrega2/evidencias/e2e-saque.txt) · [arestas.txt](entrega2/evidencias/arestas.txt) · [junit-arestas.txt](entrega2/evidencias/junit-arestas.txt) · [jacoco.xml](entrega2/evidencias/jacoco.xml) · [jacoco HTML](entrega2/evidencias/jacoco/index.html) · [mutations.xml](entrega2/evidencias/pit/mutations.xml) · [pit HTML](entrega2/evidencias/pit/index.html) · [pit.txt](entrega2/evidencias/pit.txt) · [cobertura.txt](entrega2/evidencias/cobertura.txt)
+**Testes de Sistema**
+Dados base: [banco.txt](fixtures/compra/banco.txt) · [clientes.json](fixtures/compra/clientes.json) · [mesAtual.txt](fixtures/compra/mesAtual.txt)
 
-**Inspeção SonarQube:** [sonar-antes.png](entrega2/evidencias/sonar-antes.png) · [sonar-random.png](entrega2/evidencias/sonar-random.png) · [sonar-cliente.png](entrega2/evidencias/sonar-cliente.png) · [sonar-depois.png](entrega2/evidencias/sonar-depois.png)
+Script de execução:  [sistema.py](entrega2/sistema.py)
 
-Para reproduzir no Linux com Java 17 ou 21, rode `python3 entrega2/medir.py --parte pedro` ou `python3 entrega2/medir.py --parte nick`. Para os cenários de terminal, instale `pexpect` e rode `python3 entrega2/sistema.py` com a mesma opção. Os resultados novos ficam em `build/evidencias/`.
+Logs de execução: [e2e-compra.txt](entrega2/evidencias/e2e-compra.txt) · [e2e-saque.txt](entrega2/evidencias/e2e-saque.txt) 
+
+**Resultados históricos:** 
+[jacoco HTML](entrega2/evidencias/jacoco/index.html) 
+[pit HTML](entrega2/evidencias/pit/index.html)
 
 # COS482 Entrega 1 WinxBank
 
