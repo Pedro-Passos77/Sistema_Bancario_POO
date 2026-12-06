@@ -2,11 +2,17 @@
 
 ## Entrega 2
 
+[Relatório no Google Docs](https://docs.google.com/document/d/16rnFLodW5CMxpwBVKa0nTKB3ziT6-QD5UEKVMNilpcw/edit)
+
 [Relatório completo em PDF](entrega2/Grupo7-Entrega2.pdf) · [Versão editável para Google Docs](entrega2/Grupo7-Entrega2.odt) · [Requisitos de qualidade](entrega2/qualidade.md) · [Relatório de testes e inspeção](entrega2/relatorio.md)
 
-A suíte passou nos 68 casos de unidade e integração e nos dois cenários de sistema. As duas classes superaram 80% tanto em arestas quanto em mutação.
+A suíte passou nos 69 casos de unidade e integração e nos dois cenários de sistema. As duas classes superaram 80% tanto em arestas quanto em mutação.
 
 **Classes sob teste e correções:** [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) · [RegistroDeClientes.java](winxbank/src/br/winxbank/sistemaclientes/RegistroDeClientes.java) · [Cliente.java](winxbank/src/br/winxbank/sistemaclientes/Cliente.java) · [Banco.java](winxbank/src/br/winxbank/sistemabancario/Banco.java) · [RandomNumberGenerator.java](winxbank/src/br/winxbank/random/RandomNumberGenerator.java)
+
+**Responsabilidades.** Pedro Passos Farias responde por CartaoCredito, pela compra no crédito e pela análise de RandomNumberGenerator. Nick Correa responde por RegistroDeClientes, pelo saque recusado e pela análise de Cliente. A divisão indica quem apresenta cada resultado; os commits originais identificam quem alterou o código.
+
+**Integração do cartão:** [CartaoCreditoIntegrationTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoIntegrationTest.java). **Evidências:** [desempenho](entrega2/evidencias/desempenho.txt) · [SHA-256 dos fontes e testes](entrega2/evidencias/integridade-fontes.json).
 
 **Testes:** [CartaoCreditoTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoTest.java) · [CartaoLimitesTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoLimitesTest.java) · [RegistroDeClientesIntegrationTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesIntegrationTest.java) · [RegistroDeClientesTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesTest.java)
 
@@ -47,9 +53,7 @@ Código de origem: [repo-software-testing-courses/Sistema_Bancario_POO](https://
 | Log da interface | [manual-compra.txt](evidencias/manual-compra.txt) |
 | Estado final da sessão manual | [manual-estado-final.json](evidencias/manual-estado-final.json) |
 | Dados de teste fictícios | [fixtures/compra](fixtures/compra) |
-| Cenário adicional para TestLink | [testlink-cenario.xml](docs/testlink-cenario.xml) |
 | Relatos de incidentes | [issues/README.md](issues/README.md) |
-| Roteiro de apresentação | [roteiro-apresentacao.md](docs/roteiro-apresentacao.md) |
 | Execução interativa dos casos manuais | [executar_manual.py](scripts/executar_manual.py) |
 | Execução reproduzível | [executar_testes.py](scripts/executar_testes.py) |
 | Medição reproduzível | [medir_complexidade.py](scripts/medir_complexidade.py) |
@@ -70,7 +74,7 @@ O cenário WB-1 foi cadastrado na instalação local TestLink 1.9.20 e registrad
 
 ## Reprodução
 
-Com Java 17 e Python 3, execute na raiz do pacote:
+Para reproduzir a versão original da Entrega 1, use o commit `5c4c44a`. Com Java 17 e Python 3, execute na raiz dessa versão:
 
 ```sh
 python scripts/executar_testes.py

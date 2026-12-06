@@ -1,7 +1,9 @@
 from pathlib import Path
+from time import perf_counter
 import pexpect,tempfile,shutil,json,os
 root=Path(__file__).resolve().parents[1]
 cp=os.pathsep.join([str(root/'build/classes'),str(root/'build/lib/*')])
+inicio=perf_counter()
 for caso in ['compra','saque']:
  with tempfile.TemporaryDirectory() as temp,(root/f'entrega2/evidencias/e2e-{caso}.txt').open('w') as log:
   t=Path(temp)
@@ -21,3 +23,10 @@ for caso in ['compra','saque']:
   assert conta['cartaoCredito']['fatura']==(250 if caso=='compra' else 0)
   assert conta['saldo']==4987,conta
   print(caso,'PASSOU',file=log)
+
+duracao = perf_counter() - inicio
+limite = 15
+resultado = 'APROVADO' if duracao <= limite else 'REPROVADO'
+(root/'entrega2/evidencias/desempenho.txt').write_text(
+ f'Lote: duas sessões completas de terminal, sequenciais, incluindo inicialização e persistência.\nTempo real: {duracao:.3f} s; limite: {limite} s; resultado: {resultado}.\n')
+assert duracao <= limite, duracao

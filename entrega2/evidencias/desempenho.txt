@@ -1,0 +1,2 @@
+Lote: duas sessões completas de terminal, sequenciais, incluindo inicialização e persistência.
+Tempo real: 1.291 s; limite: 15 s; resultado: APROVADO.

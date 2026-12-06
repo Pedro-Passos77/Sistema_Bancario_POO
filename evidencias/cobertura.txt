@@ -1,3 +1,0 @@
-Picked up JAVA_TOOL_OPTIONS:  -javaagent:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/byte-buddy-agent-1.14.15.jar
-[INFO] Loading execution data file /workspace/scratch/3b077ffeadf0/grupo7/build/test.exec.
-[INFO] Analyzing 27 classes.

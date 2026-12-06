@@ -6,7 +6,7 @@ coords=['org.mockito:mockito-core:5.12.0','net.bytebuddy:byte-buddy:1.14.15','ne
 coords += ['org.apache.commons:commons-text:1.12.0','org.apache.commons:commons-lang3:3.14.0']
 jars=[]
 for coord in coords:
- g,a,v,*suffix=coord.split(':');n='-'.join([a,v]+suffix)+'.jar';p=L/n
+ g,a,v,*suffix=coord.split(':');n='-'.join([a,v]+suffix)+'.jar';p=(Path("ferramentas") if coord in coords[:4] else L)/n
  if not p.exists(): u.urlretrieve('https://repo.maven.apache.org/maven2/'+g.replace('.','/')+'/'+a+'/'+v+'/'+n,p)
  jars.append(str(p.resolve()))
 os.environ['JAVA_TOOL_OPTIONS'] = os.environ.get('JAVA_TOOL_OPTIONS','') + ' -javaagent:' + jars[2]
@@ -20,7 +20,7 @@ def run(cmd,file):
  with (E/file).open('w') as log: sp.run(cmd,stdout=log,stderr=sp.STDOUT,check=True)
 run(['java','-javaagent:'+jars[4]+'=includes=br.winxbank.*,append=false,destfile=build/test.exec','-cp',cp,'org.junit.platform.console.ConsoleLauncher','execute','--scan-class-path='+tests,'--include-engine=junit-jupiter','--disable-ansi-colors','--reports-dir='+str(E/'junit')],'junit.txt')
 run(['java','-jar',jars[5],'report','build/test.exec','--classfiles',prod,'--sourcefiles','winxbank/src','--xml',str(E/'jacoco.xml'),'--html',str(E/'jacoco')],'cobertura.txt')
-run(['java','-cp',cp,'org.pitest.mutationtest.commandline.MutationCoverageReport','--reportDir',str(E/'pit'),'--targetClasses','br.winxbank.sistemabancario.CartaoCredito,br.winxbank.sistemaclientes.RegistroDeClientes','--targetTests','br.winxbank.*Test','--sourceDirs','winxbank/src','--classPath',cp.replace(os.pathsep,','),'--mutableCodePaths',prod,'--outputFormats','XML,HTML','--timestampedReports','false','--threads','2'],'pit.txt')
+run(['java','-cp',cp,'org.pitest.mutationtest.commandline.MutationCoverageReport','--reportDir',str(E/'pit'),'--targetClasses','br.winxbank.sistemabancario.CartaoCredito,br.winxbank.sistemaclientes.RegistroDeClientes','--targetTests','br.winxbank.sistemabancario.CartaoCreditoTest,br.winxbank.sistemabancario.CartaoLimitesTest,br.winxbank.sistemaclientes.*Test','--sourceDirs','winxbank/src','--classPath',cp.replace(os.pathsep,','),'--mutableCodePaths',prod,'--outputFormats','XML,HTML','--timestampedReports','false','--threads','2'],'pit.txt')
 for a in ['asm','asm-tree']:
  p=L/(a+'-9.7.jar')
  if not p.exists():u.urlretrieve('https://repo.maven.apache.org/maven2/org/ow2/asm/'+a+'/9.7/'+p.name,p)
@@ -37,3 +37,6 @@ with (E/'arestas.txt').open('w') as out:
   edges={e for e in all_edges if e.split()[0].endswith('/'+n)}
   print(f'{n}: {len(edges&visited)}/{len(edges)} ({100*len(edges&visited)/len(edges):.2f}%)',file=out)
   for edge in sorted(edges):print('sim' if edge in visited else 'não',edge,file=out)
+
+import hashlib,json
+(E/'integridade-fontes.json').write_text(json.dumps({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path('winxbank').rglob('*.java')) if p.parts[1] in ('src','test')},indent=2)+'\n')
