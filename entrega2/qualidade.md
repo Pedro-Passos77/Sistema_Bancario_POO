@@ -1,16 +1,17 @@
-# WinxBank — requisitos de qualidade
+# WinxBank — prioridades dos requisitos de qualidade
+
 Grupo 7 · Pedro Passos Farias e Nick Correa
 
-Metas propostas para a versão de console, com base nas nove características da [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html). Cada indicador usa uma escala de 0 a 100: 100 × casos aprovados / casos avaliados. Uma amostra vazia não recebe nota. Os limites abaixo são critérios de aceitação propostos pelo grupo, não percentuais medidos no produto.
+As prioridades consideram o impacto de cada característica no uso do WinxBank como aplicação de terminal. **Alta** indica risco de erro financeiro, perda de dados ou acesso indevido. **Média** indica impacto no uso ou na manutenção, com alternativa viável. **Baixa** indica uma necessidade fora do uso principal da versão atual.
 
-| Característica | Amostra e condição de aprovação por caso | Meta | Justificativa |
-|---|---|---:|---|
-| Adequação funcional | 30 operações de compra, saque e pagamento, incluindo limites exatos: valor final coincide com o esperado até o centavo. | 100% | Um único lançamento incorreto altera a dívida ou o saldo. |
-| Eficiência de desempenho | Com 1.000 contas fictícias locais, em 100 consultas após aquecimento, resposta em até 1 s numa máquina de referência de 2 núcleos e 4 GB. | ≥95% | A consulta deve caber na pausa normal entre duas ações no terminal. |
-| Compatibilidade | Dez arquivos de clientes válidos de uma versão anterior: abrir e salvar preserva CPF, contas, saldo e fatura. | 100% | Uma atualização não pode perder registros existentes. |
-| Capacidade de interação | Dez novos usuários tentam consultar a fatura sem ajuda em até 2 min. | ≥90% | O menu deve orientar quem ainda não conhece os comandos. |
-| Confiabilidade | Em 20 reinícios após operações confirmadas, cada lançamento confirmado aparece exatamente uma vez. | 100% | Perda e duplicação têm efeito financeiro. |
-| Segurança | Em 20 tentativas de operar conta alheia, o sistema deve negar a ação sem revelar dados nem alterar saldo. | 100% | A identificação de uma conta não autoriza movimentá-la. |
-| Manutenibilidade | Em cinco mudanças simuladas de regra financeira, há teste automatizado que falha quando a mudança introduz regressão. | 100% | O erro precisa ser detectado antes da distribuição. |
-| Flexibilidade | Executar os dois cenários de sistema em Windows e Linux com Java 17, usando os mesmos dados e resultados esperados. | 100% dos quatro pares | O projeto de console deve funcionar nos ambientes do grupo. |
-| Segurança operacional (safety) | Em dez tentativas de apagar um cadastro com saldo, exigir confirmação e manter os dados ao cancelar. | 100% | Uma escolha acidental de menu não deve causar perda irreversível. |
+| Característica | Prioridade | Justificativa |
+|---|---|---|
+| Adequação funcional | Alta | Compra, saque e pagamento precisam aplicar as regras do sistema sem alterar indevidamente o saldo ou a fatura. Um erro compromete a operação principal do WinxBank. |
+| Eficiência de desempenho | Média | Respostas lentas atrapalham a navegação no terminal. O volume de dados e o uso local desta versão tornam o problema menos urgente que inconsistências financeiras. |
+| Compatibilidade | Baixa | O uso atual não depende de integração com outros sistemas. A compatibilidade entre versões ganha peso quando houver dados reais para migrar. |
+| Capacidade de interação | Média | Menus claros ajudam a identificar a operação certa e a entender por que uma tentativa foi recusada, mesmo sem uma interface gráfica. |
+| Confiabilidade | Alta | Uma operação confirmada precisa continuar registrada depois de sair e abrir o programa. Perder ou duplicar um lançamento compromete a confiança no saldo. |
+| Segurança | Alta | Cada cliente deve poder consultar e movimentar somente as contas autorizadas. Saldos e dados cadastrais precisam de proteção mesmo em uma aplicação local. |
+| Manutenibilidade | Média | Separar regras financeiras, persistência e interface facilita alterar o sistema e executar os testes sem afetar fluxos já validados. |
+| Flexibilidade | Baixa | A prioridade da entrega é executar o sistema no ambiente de referência. Suporte adicional a outros sistemas operacionais pode vir depois. |
+| Segurança operacional (safety) | Alta | Ações irreversíveis, como excluir um cadastro com saldo, precisam exigir confirmação para evitar perda de dados por engano. |

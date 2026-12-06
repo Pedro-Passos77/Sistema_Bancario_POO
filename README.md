@@ -2,11 +2,11 @@
 
 ## Entrega 2
 
-[Relatório no Google Docs](https://docs.google.com/document/d/16rnFLodW5CMxpwBVKa0nTKB3ziT6-QD5UEKVMNilpcw/edit)
+[Relatório original no Google Docs](https://docs.google.com/document/d/16rnFLodW5CMxpwBVKa0nTKB3ziT6-QD5UEKVMNilpcw/edit)
 
-[Relatório completo em PDF](entrega2/Grupo7-Entrega2.pdf) · [Versão editável para Google Docs](entrega2/Grupo7-Entrega2.odt) · [Requisitos de qualidade](entrega2/qualidade.md) · [Relatório de testes e inspeção](entrega2/relatorio.md)
+[Relatório original em PDF](entrega2/Grupo7-Entrega2.pdf) · [Versão editável do relatório original](entrega2/Grupo7-Entrega2.odt) · [Requisitos de qualidade](entrega2/qualidade.md) · [Relatório original de testes e inspeção](entrega2/relatorio.md)
 
-A suíte passou nos 69 casos de unidade e integração e nos dois cenários de sistema. As duas classes superaram 80% tanto em arestas quanto em mutação.
+**Verificação atual:** [resultados separados por participante](entrega2/verificacao-integracao.md). Os arquivos do registro e o `pom.xml` da branch do Nick foram restaurados. Os relatórios e as evidências históricas abaixo foram preservados e correspondem ao commit [`aa0cf8a`](https://github.com/Pedro-Passos77/Sistema_Bancario_POO/tree/aa0cf8a).
 
 **Classes sob teste e correções:** [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) · [RegistroDeClientes.java](winxbank/src/br/winxbank/sistemaclientes/RegistroDeClientes.java) · [Cliente.java](winxbank/src/br/winxbank/sistemaclientes/Cliente.java) · [Banco.java](winxbank/src/br/winxbank/sistemabancario/Banco.java) · [RandomNumberGenerator.java](winxbank/src/br/winxbank/random/RandomNumberGenerator.java)
 
@@ -18,11 +18,11 @@ A suíte passou nos 69 casos de unidade e integração e nos dois cenários de s
 
 **Execução e dados:** [medir.py](entrega2/medir.py) · [Arestas.java](entrega2/Arestas.java) · [sistema.py](entrega2/sistema.py) · [pom.xml](winxbank/pom.xml) · [banco.txt](fixtures/compra/banco.txt) · [clientes.json](fixtures/compra/clientes.json) · [mesAtual.txt](fixtures/compra/mesAtual.txt)
 
-**Resultados:** [junit.txt](entrega2/evidencias/junit.txt) · [TEST-junit-jupiter.xml](entrega2/evidencias/junit/TEST-junit-jupiter.xml) · [e2e-compra.txt](entrega2/evidencias/e2e-compra.txt) · [e2e-saque.txt](entrega2/evidencias/e2e-saque.txt) · [arestas.txt](entrega2/evidencias/arestas.txt) · [junit-arestas.txt](entrega2/evidencias/junit-arestas.txt) · [jacoco.xml](entrega2/evidencias/jacoco.xml) · [jacoco HTML](entrega2/evidencias/jacoco/index.html) · [mutations.xml](entrega2/evidencias/pit/mutations.xml) · [pit HTML](entrega2/evidencias/pit/index.html) · [pit.txt](entrega2/evidencias/pit.txt) · [cobertura.txt](entrega2/evidencias/cobertura.txt)
+**Resultados históricos:** [junit.txt](entrega2/evidencias/junit.txt) · [TEST-junit-jupiter.xml](entrega2/evidencias/junit/TEST-junit-jupiter.xml) · [e2e-compra.txt](entrega2/evidencias/e2e-compra.txt) · [e2e-saque.txt](entrega2/evidencias/e2e-saque.txt) · [arestas.txt](entrega2/evidencias/arestas.txt) · [junit-arestas.txt](entrega2/evidencias/junit-arestas.txt) · [jacoco.xml](entrega2/evidencias/jacoco.xml) · [jacoco HTML](entrega2/evidencias/jacoco/index.html) · [mutations.xml](entrega2/evidencias/pit/mutations.xml) · [pit HTML](entrega2/evidencias/pit/index.html) · [pit.txt](entrega2/evidencias/pit.txt) · [cobertura.txt](entrega2/evidencias/cobertura.txt)
 
 **Inspeção SonarQube:** [sonar-antes.png](entrega2/evidencias/sonar-antes.png) · [sonar-random.png](entrega2/evidencias/sonar-random.png) · [sonar-cliente.png](entrega2/evidencias/sonar-cliente.png) · [sonar-depois.png](entrega2/evidencias/sonar-depois.png)
 
-Reprodução em Linux com Java 17 ou 21 e Python 3: na raiz, execute `python3 entrega2/medir.py`, depois `python3 -m pip install pexpect` e `python3 entrega2/sistema.py`. A primeira execução baixa os JARs do Maven Central. Os relatórios HTML do JaCoCo e PIT abrem localmente após extrair o ZIP. Os testes do registro e as correções do gerador partem da contribuição de Nick Correa em `test/nick` (9a4b8b1).
+Para reproduzir no Linux com Java 17 ou 21, rode `python3 entrega2/medir.py --parte pedro` ou `python3 entrega2/medir.py --parte nick`. Para os cenários de terminal, instale `pexpect` e rode `python3 entrega2/sistema.py` com a mesma opção. Os resultados novos ficam em `build/evidencias/`.
 
 # COS482 Entrega 1 WinxBank
 

@@ -1,11 +1,20 @@
+from argparse import ArgumentParser
 from pathlib import Path
 from time import perf_counter
 import pexpect,tempfile,shutil,json,os
 root=Path(__file__).resolve().parents[1]
 cp=os.pathsep.join([str(root/'build/classes'),str(root/'build/lib/*')])
+parser = ArgumentParser(description='Roda o cenário de sistema de cada participante.')
+parser.add_argument('--parte', choices=['todos', 'pedro', 'nick'], default='todos')
+args = parser.parse_args()
+cenarios = {'pedro': 'compra', 'nick': 'saque'}
+partes = cenarios if args.parte == 'todos' else [args.parte]
 inicio=perf_counter()
-for caso in ['compra','saque']:
- with tempfile.TemporaryDirectory() as temp,(root/f'entrega2/evidencias/e2e-{caso}.txt').open('w') as log:
+for parte in partes:
+ caso = cenarios[parte]
+ evidencias = root / 'build/evidencias' / parte
+ evidencias.mkdir(parents=True, exist_ok=True)
+ with tempfile.TemporaryDirectory() as temp,(evidencias / f'e2e-{caso}.txt').open('w', encoding='utf-8') as log:
   t=Path(temp)
   for f in (root/'fixtures/compra').iterdir():
    if f.is_file():shutil.copy(f,t)
@@ -27,6 +36,9 @@ for caso in ['compra','saque']:
 duracao = perf_counter() - inicio
 limite = 15
 resultado = 'APROVADO' if duracao <= limite else 'REPROVADO'
-(root/'entrega2/evidencias/desempenho.txt').write_text(
- f'Lote: duas sessões completas de terminal, sequenciais, incluindo inicialização e persistência.\nTempo real: {duracao:.3f} s; limite: {limite} s; resultado: {resultado}.\n')
-assert duracao <= limite, duracao
+if args.parte == 'todos':
+ (root/'build/evidencias/desempenho.txt').write_text(
+  f'Lote: duas sessões completas de terminal, sequenciais, incluindo inicialização e persistência.\nTempo real: {duracao:.3f} s; limite: {limite} s; resultado: {resultado}.\n',
+  encoding='utf-8')
+ assert duracao <= limite, duracao
+print(f'{args.parte}: {len(partes)} cenário(s) aprovado(s). Evidências em build/evidencias/.')
