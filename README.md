@@ -1,3 +1,23 @@
+# COS482 · Grupo 7 · WinxBank
+
+## Entrega 2
+
+[Relatório completo em PDF](entrega2/Grupo7-Entrega2.pdf) · [Versão editável para Google Docs](entrega2/Grupo7-Entrega2.odt) · [Requisitos de qualidade](entrega2/qualidade.md) · [Relatório de testes e inspeção](entrega2/relatorio.md)
+
+A suíte passou nos 68 casos de unidade e integração e nos dois cenários de sistema. As duas classes superaram 80% tanto em arestas quanto em mutação.
+
+**Classes sob teste e correções:** [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) · [RegistroDeClientes.java](winxbank/src/br/winxbank/sistemaclientes/RegistroDeClientes.java) · [Cliente.java](winxbank/src/br/winxbank/sistemaclientes/Cliente.java) · [Banco.java](winxbank/src/br/winxbank/sistemabancario/Banco.java) · [RandomNumberGenerator.java](winxbank/src/br/winxbank/random/RandomNumberGenerator.java)
+
+**Testes:** [CartaoCreditoTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoCreditoTest.java) · [CartaoLimitesTest.java](winxbank/test/br/winxbank/sistemabancario/CartaoLimitesTest.java) · [RegistroDeClientesIntegrationTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesIntegrationTest.java) · [RegistroDeClientesTest.java](winxbank/test/br/winxbank/sistemaclientes/RegistroDeClientesTest.java)
+
+**Execução e dados:** [medir.py](entrega2/medir.py) · [Arestas.java](entrega2/Arestas.java) · [sistema.py](entrega2/sistema.py) · [pom.xml](winxbank/pom.xml) · [banco.txt](fixtures/compra/banco.txt) · [clientes.json](fixtures/compra/clientes.json) · [mesAtual.txt](fixtures/compra/mesAtual.txt)
+
+**Resultados:** [junit.txt](entrega2/evidencias/junit.txt) · [TEST-junit-jupiter.xml](entrega2/evidencias/junit/TEST-junit-jupiter.xml) · [e2e-compra.txt](entrega2/evidencias/e2e-compra.txt) · [e2e-saque.txt](entrega2/evidencias/e2e-saque.txt) · [arestas.txt](entrega2/evidencias/arestas.txt) · [junit-arestas.txt](entrega2/evidencias/junit-arestas.txt) · [jacoco.xml](entrega2/evidencias/jacoco.xml) · [jacoco HTML](entrega2/evidencias/jacoco/index.html) · [mutations.xml](entrega2/evidencias/pit/mutations.xml) · [pit HTML](entrega2/evidencias/pit/index.html) · [pit.txt](entrega2/evidencias/pit.txt) · [cobertura.txt](entrega2/evidencias/cobertura.txt)
+
+**Inspeção SonarQube:** [sonar-antes.png](entrega2/evidencias/sonar-antes.png) · [sonar-random.png](entrega2/evidencias/sonar-random.png) · [sonar-cliente.png](entrega2/evidencias/sonar-cliente.png) · [sonar-depois.png](entrega2/evidencias/sonar-depois.png)
+
+Reprodução em Linux com Java 17 ou 21 e Python 3: na raiz, execute `python3 entrega2/medir.py`, depois `python3 -m pip install pexpect` e `python3 entrega2/sistema.py`. A primeira execução baixa os JARs do Maven Central. Os relatórios HTML do JaCoCo e PIT abrem localmente após extrair o ZIP. Os testes do registro e as correções do gerador partem da contribuição de Nick Correa em `test/nick` (9a4b8b1).
+
 # COS482 Entrega 1 WinxBank
 
 Responsável: **Pedro Passos Farias**. Sistema: WinxBank. Classe sob teste: `CartaoCredito`. Aplicação de terminal em Java 17.

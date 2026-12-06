@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class CartaoCredito extends Cartao implements OperacoesAutomaticas{
 
     private double fatura;
-    private String mesDaFatura;
+
     private int indexMesDaFatura;
     private boolean faturaPaga;
     private double limite;
@@ -51,9 +51,11 @@ public class CartaoCredito extends Cartao implements OperacoesAutomaticas{
      * @param valor
      */
     public void creditar(double valor){
+        if (!Double.isFinite(valor) || valor < 0) throw new IllegalArgumentException("Valor inválido");
+        if (valor + fatura > limite) return;
         setFatura(valor);
         this.indexMesDaFatura = Ano.getInstancia().getIndexMesAtual();
-        this.mesDaFatura = Ano.getInstancia().getMesAtual();
+
     }
 
     /**
@@ -63,6 +65,7 @@ public class CartaoCredito extends Cartao implements OperacoesAutomaticas{
         Scanner sc = new Scanner(System.in);
         System.out.println("Digite o valor do limite do seu cartão que deseja ajustar: ");
         double novoLimite = sc.nextDouble();
+        if (!Double.isFinite(novoLimite) || novoLimite < 0) throw new IllegalArgumentException("Limite inválido");
         this.limite = novoLimite;
 
     }
@@ -92,9 +95,11 @@ public class CartaoCredito extends Cartao implements OperacoesAutomaticas{
      * Método responsável por cobrar jurus de uma fatura conforme meses passados.
      */
     public void cobrarJurus(){
-        if (this.faturaPaga == false && Ano.getInstancia().getIndexMesAtual() > this.indexMesDaFatura){
+        int mes = Ano.getInstancia().getIndexMesAtual();
+        if (!faturaPaga && mes != indexMesDaFatura){
             double faturaAnterior = this.fatura;
-            this.fatura *= taxaJurus;
+            this.fatura += faturaAnterior * taxaJurus / 100;
+            indexMesDaFatura = mes;
             movimentacaoBancaria(this.fatura - faturaAnterior);
         }
 

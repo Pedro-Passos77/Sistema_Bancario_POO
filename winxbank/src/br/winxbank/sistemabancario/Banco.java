@@ -20,6 +20,7 @@ public class Banco implements Serializable {
     public double receitas;
     public double despesas;
     private static Banco instancia;
+    private static Random randomNum = new Random();
 
     /**
      * Método responsável por abrir uma nova conta.
@@ -100,7 +101,6 @@ public class Banco implements Serializable {
      * Método responsável por visualizar detalhes do banco.
      */
     public void printarBanco(){
-        Random randomNum = new Random();
         System.out.println("Despesas do banco: " + new DecimalFormat("0.00").format(this.despesas));
         System.out.println("Receitas do banco: " + new DecimalFormat("0.00").format(this.receitas));
         if(this.despesas > this.receitas){

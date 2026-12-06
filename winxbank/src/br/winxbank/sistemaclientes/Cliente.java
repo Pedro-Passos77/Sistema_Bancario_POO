@@ -74,10 +74,8 @@ public class Cliente{
      * @return
      */
     public Conta acessarContas() {
-        for (Conta conta : this.contas){
-            return conta;
-        }
-        return null;
+        if (contas == null || contas.isEmpty()) return null;
+        return contas.get(0);
     }
     public ArrayList<Conta> getContas() {
         return contas;

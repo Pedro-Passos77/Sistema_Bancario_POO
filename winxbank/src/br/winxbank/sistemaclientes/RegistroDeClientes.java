@@ -27,7 +27,7 @@ public class RegistroDeClientes {
         System.out.println("Digite o cpf:");
         String cpf = sc.nextLine();
         boolean cpfExistente = checarCpf(cpf);
-        if(cpfExistente || clientes.isEmpty()){
+        if(!cpfExistente){
             Cliente cliente = new Cliente(nome, cpf);
             Conta conta = Banco.getInstancia().abrirNovaConta();
             cliente.setContas(conta);
@@ -92,10 +92,10 @@ public class RegistroDeClientes {
     public boolean checarCpf(String cpf){
         for (Cliente cliente : clientes){
             if(cliente.cpf.equals(cpf)){
-                return false;
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
     /**
