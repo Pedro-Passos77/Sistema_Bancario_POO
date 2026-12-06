@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RandomNumberGenerator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.random</a> &gt; <span class="el_source">RandomNumberGenerator.java</span></div><h1>RandomNumberGenerator.java</h1><pre class="source lang-java linenums">package br.winxbank.random;
+
+import java.util.HashSet;
+import java.util.Random;
+
+/**
+ * @author Natália.
+ * Esta classe é responsável por conter métodos relacionados à geração de números aleatórios e controlar a repetição desses numeros.
+ */
+<span class="nc" id="L10">public class RandomNumberGenerator {</span>
+<span class="fc" id="L11">    private static HashSet&lt;Integer&gt; numerosCsv = new HashSet&lt;Integer&gt;();</span>
+<span class="fc" id="L12">    private static HashSet&lt;Integer&gt; numerosConta = new HashSet&lt;Integer&gt;();</span>
+<span class="fc" id="L13">    private static HashSet&lt;Integer&gt; numerosCartao = new HashSet&lt;Integer&gt;();</span>
+<span class="fc" id="L14">    private static Random randomNum = new Random();</span>
+    /**
+     * Print debug.
+     */
+    public static void printarHashSets(){
+<span class="nc" id="L19">        System.out.println(&quot;HashSetCsv:&quot;);</span>
+<span class="nc bnc" id="L20" title="All 2 branches missed.">        for(Integer n : numerosCsv){</span>
+<span class="nc" id="L21">            System.out.println(n);</span>
+        }
+<span class="nc" id="L23">        System.out.println(&quot;HashSetConta:&quot;);</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        for(Integer n : numerosConta){</span>
+<span class="nc" id="L25">            System.out.println(n);</span>
+        }
+<span class="nc" id="L27">        System.out.println(&quot;HashSetCartao:&quot;);</span>
+<span class="nc bnc" id="L28" title="All 2 branches missed.">        for(Integer n : numerosCartao){</span>
+<span class="nc" id="L29">            System.out.println(n);</span>
+        }
+<span class="nc" id="L31">    }</span>
+
+    /**
+     * Método responsável por gerar numeros aleatórios únicos para csv de cartões de três dígitos.
+     * @return
+     */
+    public static int gerarCsv(){
+        
+<span class="fc" id="L39">        int random = randomNum.nextInt(100, 999);</span>
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">        while (numerosCsv.contains(random)){</span>
+<span class="nc" id="L41">            random = randomNum.nextInt(100, 999);</span>
+        }
+<span class="fc" id="L43">        numerosCsv.add(random);</span>
+<span class="fc" id="L44">        return random;</span>
+    }
+
+    /**
+     * Método responsável por gerar números aleatórios únicos para numeros de conta de até 5 dígitos.
+     * @return
+     */
+    public static int gerarNumConta(){
+<span class="fc" id="L52">        int random = randomNum.nextInt(10000, 99999);</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">        while (numerosConta.contains(random)){</span>
+<span class="nc" id="L54">            random = randomNum.nextInt(10000, 99999);</span>
+        }
+<span class="fc" id="L56">        numerosConta.add(random);</span>
+<span class="fc" id="L57">        return random;</span>
+    }
+
+    /**
+     * Método responsável por gerar números aleatórios únicos para cartões de até 4 dígitos.
+     * @return
+     */
+    public static int gerarNumCartao(){
+<span class="fc" id="L65">        int random = randomNum.nextInt(1000, 9999);</span>
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        while (numerosCartao.contains(random)){</span>
+<span class="nc" id="L67">            random = randomNum.nextInt(1000, 9999);</span>
+        }
+<span class="fc" id="L69">        numerosCartao.add(random);</span>
+<span class="fc" id="L70">        return random;</span>
+    }
+
+    public static void setNumerosCsv(int numero) {
+<span class="nc" id="L74">        numerosCsv.add(numero);</span>
+<span class="nc" id="L75">    }</span>
+
+    public static void setNumerosConta(int numero) {
+<span class="nc" id="L78">        numerosConta.add(numero);</span>
+<span class="nc" id="L79">    }</span>
+
+    public static void setNumerosCartao(int numero) {
+<span class="nc" id="L82">        numerosCartao.add(numero);</span>
+<span class="nc" id="L83">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

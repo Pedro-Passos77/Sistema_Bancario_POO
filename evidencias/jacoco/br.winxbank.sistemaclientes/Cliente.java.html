@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Cliente.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemaclientes</a> &gt; <span class="el_source">Cliente.java</span></div><h1>Cliente.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemaclientes;
+
+import br.winxbank.sistemabancario.Conta;
+
+import java.util.ArrayList;
+
+/**
+ * @author Dani
+ * Esta classe é responsável por representar uma entidade Cliente.
+ */
+public class Cliente{
+    protected String nome;
+    protected String cpf;
+<span class="pc" id="L14">    protected ArrayList&lt;Conta&gt; contas = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Construtor padrão do cliente.
+     * @param nome
+     * @param cpf
+     */
+<span class="fc" id="L21">    public Cliente(String nome, String cpf){</span>
+<span class="fc" id="L22">        this.nome = nome;</span>
+<span class="fc" id="L23">        this.cpf = cpf;</span>
+
+<span class="fc" id="L25">    }</span>
+
+    /**
+     * Cosntrutor alternativo para salvar um determinado cliente atual no sistema de login.
+     * @param cliente
+     */
+<span class="nc" id="L31">    public Cliente(Cliente cliente){</span>
+<span class="nc" id="L32">        this.nome = cliente.getNome();</span>
+<span class="nc" id="L33">        this.cpf = cliente.getCpf();</span>
+<span class="nc" id="L34">    }</span>
+    /**
+     * Cosntrutor alternativo vazio para inicializar a variável clienteatual no programa principal do cliente atual no sistema de login.
+     */
+<span class="nc" id="L38">    public Cliente(){</span>
+
+<span class="nc" id="L40">    }</span>
+
+    /**
+     * Método responsável por apagar uma conta.
+     * @param conta
+     */
+    public void apagarConta(Conta conta) {
+<span class="nc" id="L47">        this.contas.remove(conta);</span>
+<span class="nc" id="L48">    }</span>
+
+    /**
+     * Método responsável por selecionar uma conta.
+     * @param numeroConta
+     * @return
+     */
+    public Conta selecionarConta(int numeroConta) {
+<span class="nc bnc" id="L56" title="All 2 branches missed.">        for (Conta conta : this.contas) {</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">            if (conta.getNumeroConta() == numeroConta) {</span>
+<span class="nc" id="L58">                return conta;</span>
+            }
+        }
+<span class="nc" id="L61">        return null;</span>
+    }
+
+    public String getNome() {
+<span class="fc" id="L65">        return nome;</span>
+    }
+
+    public String getCpf() {
+<span class="fc" id="L69">        return cpf;</span>
+    }
+
+    /**
+     * Método responsável por acessar as contas de um usuário.
+     * @return
+     */
+    public Conta acessarContas() {
+<span class="nc bnc" id="L77" title="All 4 branches missed.">        if (contas == null || contas.isEmpty()) return null;</span>
+<span class="nc" id="L78">        return contas.get(0);</span>
+    }
+    public ArrayList&lt;Conta&gt; getContas() {
+<span class="fc" id="L81">        return contas;</span>
+    }
+
+    public void setContas(Conta conta) {
+<span class="fc" id="L85">        this.contas.add(conta);</span>
+<span class="fc" id="L86">    }</span>
+
+    public void setContas(ArrayList&lt;Conta&gt; contas) {
+<span class="nc" id="L89">        this.contas.addAll(contas);</span>
+<span class="nc" id="L90">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

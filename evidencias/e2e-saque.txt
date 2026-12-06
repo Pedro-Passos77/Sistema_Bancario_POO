@@ -1,0 +1,113 @@
+java.io.InvalidClassException: br.winxbank.sistemabancario.Banco; local class incompatible: stream classdesc serialVersionUID = 5961042884976293617, local class serialVersionUID = 1114493656389762984
+	at java.base/java.io.ObjectStreamClass.initNonProxy(ObjectStreamClass.java:598)
+	at java.base/java.io.ObjectInputStream.readNonProxyDesc(ObjectInputStream.java:2078)
+	at java.base/java.io.ObjectInputStream.readClassDesc(ObjectInputStream.java:1927)
+	at java.base/java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2252)
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1762)
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:540)
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:498)
+	at br.winxbank.repository.ArquivoBanco.construirBanco(ArquivoBanco.java:67)
+	at br.winxbank.Main.main(Main.java:34)
+------------------ Clientes --------------------
+Nome: cliente teste| CPF: 00000000000
+Contas:
+[ ContaCorrenteno: 12345 | Saldo: 5000.00 | DividaEmprestimo: 0.00 | Cartao Debito no: 123456| csv: 123 | Cartao Credito no: 123456| csv: 123| fatura: 0.00 ]
+------------------------------------------------
+------------------------------------------------
+Mes atual: Janeiro
+             Bem-vindo ao WinxBank!
+           Digite o que deseja fazer:
+----------------- MENU INICIAL -----------------
+1 - (criar um usuario) 
+2 - (logar em um usuario)
+------------------------------------------------
+2
+2
+------------------ Clientes --------------------
+Nome: cliente teste| CPF: 00000000000
+Contas:
+[ ContaCorrenteno: 12345 | Saldo: 4987.00 | DividaEmprestimo: 0.00 | Cartao Debito no: 123456| csv: 123 | Cartao Credito no: 123456| csv: 123| fatura: 0.00 ]
+------------------------------------------------
+Digite o cpf do usuario que deseja logar:
+00000000000
+00000000000
+------------------------------------------------
+Cliente atual: 
+Nome: cliente teste| CPF: 00000000000
+Contas:
+[ ContaCorrenteno: 12345 | Saldo: 4987.00 | DividaEmprestimo: 0.00 | Cartao Debito no: 123456| csv: 123 | Cartao Credito no: 123456| csv: 123| fatura: 0.00 ]
+------------------------------------------------
+Mes atual: Fevereiro
+          Bem-vindo ao WinxBank!
+      Ola, cliente teste Digite o que deseja fazer:
+----------------- MENU INICIAL ----------------- 
+0 - (encerrar programa) 
+1 - (criar um usuario) 
+2 - (logar em um usuario)
+--------------------- MENU ---------------------
+3 - (abrir conta)
+4 - (fechar conta)
+5 - (apagar usuario)
+6 - (depositar)
+7 - (comprar)
+8 - (fazer pix)
+9 - (sacar)
+10 - (pagar fatura)
+11 - (ajustar limite)
+12 - (pagar parcela emprestimo)
+13 - (requisitar emprestimo)
+14 - (converter pontos em saldo)
+15 - (gerar extrato)
+16 - (gerar informe rendimento)
+17 - (exibir clientes)
+18 - (limpar clientes)
+19 - (visualizar dados do banco)
+9
+9
+------------------------------------------------
+Cliente atual: 
+Nome: cliente teste| CPF: 00000000000
+Contas:
+[ ContaCorrenteno: 12345 | Saldo: 4987.00 | DividaEmprestimo: 0.00 | Cartao Debito no: 123456| csv: 123 | Cartao Credito no: 123456| csv: 123| fatura: 0.00 ]
+------------------------------------------------
+Visualize suas contas acima. Digite o numero da conta que deseja gerar o extrato:
+12345
+12345
+Digite o valor do saque:
+6000
+6000
+O valor solicitado e maior que o saldo da conta.
+------------------------------------------------
+Cliente atual: 
+Nome: cliente teste| CPF: 00000000000
+Contas:
+[ ContaCorrenteno: 12345 | Saldo: 4987.00 | DividaEmprestimo: 0.00 | Cartao Debito no: 123456| csv: 123 | Cartao Credito no: 123456| csv: 123| fatura: 0.00 ]
+------------------------------------------------
+Mes atual: Fevereiro
+          Bem-vindo ao WinxBank!
+      Ola, cliente teste Digite o que deseja fazer:
+----------------- MENU INICIAL ----------------- 
+0 - (encerrar programa) 
+1 - (criar um usuario) 
+2 - (logar em um usuario)
+--------------------- MENU ---------------------
+3 - (abrir conta)
+4 - (fechar conta)
+5 - (apagar usuario)
+6 - (depositar)
+7 - (comprar)
+8 - (fazer pix)
+9 - (sacar)
+10 - (pagar fatura)
+11 - (ajustar limite)
+12 - (pagar parcela emprestimo)
+13 - (requisitar emprestimo)
+14 - (converter pontos em saldo)
+15 - (gerar extrato)
+16 - (gerar informe rendimento)
+17 - (exibir clientes)
+18 - (limpar clientes)
+19 - (visualizar dados do banco)
+0
+0
+saque PASSOU

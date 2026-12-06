@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ArquivoExtrato.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.geradordedocumentos</a> &gt; <span class="el_source">ArquivoExtrato.java</span></div><h1>ArquivoExtrato.java</h1><pre class="source lang-java linenums">package br.winxbank.geradordedocumentos;
+
+import br.winxbank.sistemabancario.Conta;
+import br.winxbank.sistemabancario.Movimentacao;
+import br.winxbank.tempo.Ano;
+
+import java.io.*;
+import java.text.DecimalFormat;
+
+/**
+ * @author Natália.
+ * Classe responsável por gerar arquivos de extrato.
+ */
+<span class="nc" id="L14">public class ArquivoExtrato {</span>
+
+    private static ArquivoExtrato instancia;
+
+    /**
+     * Método responsável por atualizar o arquivo conforme este for chamado em outros métodos de manipulação do array de registro de clientes na classe CadastroDeClientes.
+     *
+     * @throws FileNotFoundException
+     */
+    public void gerarDocumento(Conta conta) throws FileNotFoundException {
+<span class="nc" id="L24">        try (BufferedWriter writer = new BufferedWriter(new FileWriter(conta.getNumeroConta() + &quot;extrato.txt&quot;))) {</span>
+<span class="nc" id="L25">            writer.write(&quot;Mes atual: &quot; + Ano.getInstancia().getMesAtual() + &quot;\n&quot;);</span>
+<span class="nc" id="L26">            writer.write(&quot;Saldo atual: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getSaldo()) + &quot;\n&quot;);</span>
+<span class="nc" id="L27">            writer.write(&quot;Histórico de movimentações:\n&quot;);</span>
+<span class="nc bnc" id="L28" title="All 2 branches missed.">            for (Movimentacao movimentacao : conta.getExtrato()) {</span>
+<span class="nc" id="L29">                writer.write(&quot;----------------------------------\n&quot;);</span>
+<span class="nc" id="L30">                writer.write(movimentacao.getMesAtual() + &quot;\n&quot;);</span>
+<span class="nc" id="L31">                writer.write(new DecimalFormat(&quot;0.00&quot;).format(movimentacao.getDinheiroMovimentado()) + &quot;\n&quot;);</span>
+<span class="nc" id="L32">                writer.write(movimentacao.getTipoDaMovimentacao().toString() + &quot;\n&quot;);</span>
+<span class="nc" id="L33">                writer.write(&quot;----------------------------------&quot;);</span>
+            }
+<span class="nc" id="L35">        }catch (IOException e){</span>
+<span class="nc" id="L36">            e.printStackTrace();</span>
+    }
+<span class="nc" id="L38">}</span>
+
+    /**
+     * Singleton que só permite uma instância do objeto ser criada, quando o atributo estático instancia tem o valor nulo.
+     * @return
+     */
+    public static ArquivoExtrato getInstancia() {
+<span class="nc bnc" id="L45" title="All 2 branches missed.">        if (instancia == null) {</span>
+<span class="nc" id="L46">            instancia = new ArquivoExtrato();</span>
+        }
+<span class="nc" id="L48">        return instancia;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

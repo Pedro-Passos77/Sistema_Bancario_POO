@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Conta.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemabancario</a> &gt; <span class="el_source">Conta.java</span></div><h1>Conta.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemabancario;
+
+import br.winxbank.geradordedocumentos.ArquivoExtrato;
+
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+
+/**
+ * @author Natália
+ * Esta classe é responsável por representar uma entidade abstrata Conta.
+ */
+public abstract class Conta implements OperacoesAutomaticas{
+
+    protected int numeroConta;
+    protected double saldo;
+    protected Cartao cartao;
+    protected double dividaDeEmprestimo;
+<span class="pc" id="L18">    ArrayList&lt;Movimentacao&gt; extrato = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Construtor padrão da classe conta.
+     *
+     * @param saldo
+     * @param cartao
+     * @param dividaDeEmprestimo
+     */
+<span class="fc" id="L27">    public Conta(int numeroConta, double saldo, Cartao cartao, double dividaDeEmprestimo) {</span>
+<span class="fc" id="L28">        this.numeroConta = numeroConta;</span>
+<span class="fc" id="L29">        this.saldo = saldo;</span>
+<span class="fc" id="L30">        this.cartao = cartao;</span>
+<span class="fc" id="L31">        this.dividaDeEmprestimo = dividaDeEmprestimo;</span>
+<span class="fc" id="L32">    }</span>
+
+    /**
+     * Construtor alternativo para leitura de arquivo json.
+     * @param numeroConta
+     * @param saldo
+     * @param cartao
+     * @param dividaDeEmprestimo
+     * @param movimentacoes
+     */
+<span class="nc" id="L42">    public Conta(int numeroConta, double saldo, Cartao cartao, double dividaDeEmprestimo, ArrayList&lt;Movimentacao&gt; movimentacoes) {</span>
+<span class="nc" id="L43">        this.numeroConta = numeroConta;</span>
+<span class="nc" id="L44">        this.saldo = saldo;</span>
+<span class="nc" id="L45">        this.cartao = cartao;</span>
+<span class="nc" id="L46">        this.dividaDeEmprestimo = dividaDeEmprestimo;</span>
+<span class="nc" id="L47">        this.extrato.addAll(movimentacoes);</span>
+<span class="nc" id="L48">    }</span>
+
+
+    /**
+     * Método responsável por substrair o valor da dívida de empréstimo.
+     *
+     * @param valor
+     */
+    public void pagarParcelaDeEmprestimo(double valor) {
+<span class="nc" id="L57">        this.dividaDeEmprestimo -= valor;</span>
+<span class="nc" id="L58">    }</span>
+
+    /**
+     * Método responsável por somar um valor à dívida de empréstimo.
+     *
+     * @param valor
+     */
+    public void requisitarEmprestimo(double valor) {
+<span class="nc" id="L66">        this.dividaDeEmprestimo += valor;</span>
+<span class="nc" id="L67">    }</span>
+
+    /**
+     * Método responsável por cobrar jurus de um emprestimo conforme meses passados.
+     */
+    public void cobrarJurusEmprestimo(){
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        if(this.dividaDeEmprestimo &gt; 0){</span>
+<span class="nc" id="L74">            double resultado = dividaDeEmprestimo / taxaJurus;</span>
+<span class="nc" id="L75">            this.dividaDeEmprestimo -= resultado;</span>
+        }
+<span class="nc" id="L77">    }</span>
+
+    /**
+     * Método responsável por gerar um extrato.
+     */
+    public void gerarExtrato() throws FileNotFoundException {
+<span class="nc" id="L83">        ArquivoExtrato.getInstancia().gerarDocumento(this);</span>
+<span class="nc" id="L84">    }</span>
+
+    /**
+     * Método responsável por realizar uma transferência via pix a uma conta.
+     */
+    public void fazerPix(Conta conta, double valor) {
+<span class="nc" id="L90">        conta.saldo+=valor;</span>
+<span class="nc" id="L91">    }</span>
+
+    /**
+     * Método responsável por realizar uma compra.
+     *
+     * @param valor
+     */
+    public abstract void comprar(double valor);
+
+    /**
+     * Método responsável por sacar um valor da conta.
+     * @param valor
+     */
+    public void sacar(double valor) {
+<span class="nc" id="L105">        this.saldo -= valor;</span>
+<span class="nc" id="L106">        System.out.println(&quot;Você está sacando o valor de: &quot; + valor);</span>
+<span class="nc" id="L107">    }</span>
+
+    /**
+     * Método responsável por depositar um valor na conta.
+     * @return valor.
+     */
+    public double depositar(double valor){
+<span class="nc" id="L114">        setSaldo(valor);</span>
+<span class="nc" id="L115">        return valor;</span>
+    }
+
+
+    public double getSaldo() {
+<span class="fc" id="L120">        return saldo;</span>
+    }
+
+    public int getNumeroConta() {
+<span class="fc" id="L124">        return numeroConta;</span>
+    }
+
+    public double getDividaDeEmprestimo() {
+<span class="fc" id="L128">        return dividaDeEmprestimo;</span>
+    }
+
+    public Cartao getCartao() {
+<span class="fc" id="L132">        return cartao;</span>
+    }
+
+    public ArrayList&lt;Movimentacao&gt; getExtrato() {
+<span class="nc" id="L136">        return extrato;</span>
+    }
+
+    public void setSaldo(double valor) {
+<span class="nc" id="L140">            this.saldo += valor;</span>
+<span class="nc" id="L141">    }</span>
+
+    public void setExtrato(Movimentacao movimentacao){
+<span class="fc" id="L144">        this.extrato.add(movimentacao);</span>
+<span class="fc" id="L145">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

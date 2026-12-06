@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Banco.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemabancario</a> &gt; <span class="el_source">Banco.java</span></div><h1>Banco.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemabancario;
+
+
+import br.winxbank.exception.BankAccountNotFoundException;
+import br.winxbank.random.RandomNumberGenerator;
+import br.winxbank.sistemaclientes.Cliente;
+import br.winxbank.sistemaclientes.RegistroDeClientes;
+
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.util.Random;
+import java.util.Scanner;
+
+/**
+ * @author Natália.
+ * Classe responsável por administrar um banco.
+ */
+<span class="fc" id="L18">public class Banco implements Serializable {</span>
+
+    public double receitas;
+    public double despesas;
+    private static Banco instancia;
+<span class="fc" id="L23">    private static Random randomNum = new Random();</span>
+
+    /**
+     * Método responsável por abrir uma nova conta.
+     */
+    public Conta abrirNovaConta() {
+<span class="fc" id="L29">        Scanner sc = new Scanner(System.in);</span>
+<span class="fc" id="L30">        int decisao = 0;</span>
+<span class="fc" id="L31">        System.out.println(&quot;Qual tipo de conta conta deseja abrir? Digite 1 (Corrente) ou 2 (Poupanca)&quot;);</span>
+<span class="fc" id="L32">        decisao = sc.nextInt();</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if(decisao == 1){</span>
+<span class="fc" id="L34">            System.out.println(&quot;Voce esta criando uma conta corrente...&quot;);</span>
+<span class="fc" id="L35">            int numeroCartao = RandomNumberGenerator.gerarNumCartao();</span>
+<span class="fc" id="L36">            int csv = RandomNumberGenerator.gerarCsv();</span>
+<span class="fc" id="L37">            Cartao cartao = new Cartao(numeroCartao, csv);</span>
+<span class="fc" id="L38">            CartaoCredito cartaoCredito = new CartaoCredito(numeroCartao, csv);</span>
+<span class="fc" id="L39">            int numeroConta = RandomNumberGenerator.gerarNumConta();</span>
+<span class="fc" id="L40">            System.out.println(&quot;Digite o saldo que deseja colocar na sua conta &quot;);</span>
+<span class="fc" id="L41">            double saldo = sc.nextDouble();</span>
+<span class="fc" id="L42">            Conta contaCorrente = new ContaCorrente(numeroConta, saldo, cartao, 0, cartaoCredito);</span>
+<span class="fc" id="L43">            System.out.println(&quot;Sua conta corrente foi criada com sucesso!&quot;);</span>
+<span class="fc" id="L44">            return contaCorrente;</span>
+        }
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">        else if(decisao == 2){</span>
+<span class="fc" id="L47">            System.out.println(&quot;Voce esta criando uma conta poupanca...&quot;);</span>
+<span class="fc" id="L48">            int numeroCartao = RandomNumberGenerator.gerarNumCartao();</span>
+<span class="fc" id="L49">            int csv = RandomNumberGenerator.gerarCsv();</span>
+<span class="fc" id="L50">            Cartao cartao = new Cartao(numeroCartao, csv);</span>
+<span class="fc" id="L51">            int numeroConta = RandomNumberGenerator.gerarNumConta();</span>
+<span class="fc" id="L52">            System.out.println(&quot;Digite o saldo que deseja colocar na sua conta:&quot;);</span>
+<span class="fc" id="L53">            double saldo = sc.nextDouble();</span>
+<span class="fc" id="L54">            ContaPoupanca contaPoupanca = new ContaPoupanca(numeroConta, saldo, cartao, 0);</span>
+<span class="fc" id="L55">            System.out.println(&quot;Sua conta poupanca foi criada com sucesso!&quot;);</span>
+<span class="fc" id="L56">            return contaPoupanca;</span>
+        }
+<span class="nc" id="L58">    return null;</span>
+    }
+
+    /**
+     * Método responsável por encerrar uma conta de um cliente.
+     * @param cliente
+     */
+    public void fecharConta(Cliente cliente){
+<span class="nc" id="L66">        System.out.println(&quot;Digite o numero da conta que deseja apagar:&quot;);</span>
+<span class="nc" id="L67">        Scanner sc = new Scanner(System.in);</span>
+<span class="nc" id="L68">        int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L69">        Conta contaSelecionada = cliente.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        if(contaSelecionada == null){</span>
+<span class="nc" id="L71">            throw new BankAccountNotFoundException();</span>
+        }
+<span class="nc" id="L73">        cliente.apagarConta(contaSelecionada);</span>
+<span class="nc" id="L74">        System.out.println(&quot;Sua conta foi apagada com sucesso!&quot;);</span>
+<span class="nc" id="L75">    }</span>
+
+    /**
+     * Método responsável por realizar as movimentações entre banco e conta.
+     * Tais quais: acrescentar rendimento em uma poupança e cobrar jurus da fatura do cartao de credito e descontar taxa de uma conta corrente.
+     */
+    public void movimentarEntreBancoConta(){
+<span class="nc bnc" id="L82" title="All 2 branches missed.">        if(!(RegistroDeClientes.getInstancia().getClientes().isEmpty())){</span>
+<span class="nc bnc" id="L83" title="All 2 branches missed.">            for(Cliente cliente : RegistroDeClientes.getInstancia().getClientes()){</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">                for(Conta conta : cliente.getContas()){</span>
+<span class="nc" id="L85">                    conta.cobrarJurusEmprestimo();</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">                    if(conta.getClass() == ContaPoupanca.class){</span>
+<span class="nc" id="L87">                        ((ContaPoupanca) conta).acrescentarRendimento();</span>
+<span class="nc" id="L88">                    }</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">                    else if(conta.getClass() == ContaCorrente.class){</span>
+<span class="nc" id="L90">                        ((ContaCorrente) conta).descontarTaxa();</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">                        if(((ContaCorrente) conta).getCartaoCredito().getFatura() &gt; 0){</span>
+<span class="nc" id="L92">                            ((ContaCorrente) conta).getCartaoCredito().cobrarJurus();</span>
+                        }
+                    }
+                }
+            }
+        }
+<span class="nc" id="L98">    }</span>
+
+    /**
+     * Método responsável por visualizar detalhes do banco.
+     */
+    public void printarBanco(){
+<span class="nc" id="L104">        System.out.println(&quot;Despesas do banco: &quot; + new DecimalFormat(&quot;0.00&quot;).format(this.despesas));</span>
+<span class="nc" id="L105">        System.out.println(&quot;Receitas do banco: &quot; + new DecimalFormat(&quot;0.00&quot;).format(this.receitas));</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">        if(this.despesas &gt; this.receitas){</span>
+<span class="nc" id="L107">            this.despesas/=randomNum.nextInt(1000000000, 1999999999);</span>
+        }
+<span class="nc" id="L109">    }</span>
+
+
+    public double getDespesas() {
+<span class="nc" id="L113">        return despesas;</span>
+    }
+
+    public double getReceitas() {
+<span class="fc" id="L117">        return receitas;</span>
+    }
+
+    public void setReceitas(double valor) {
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">        if(valor &gt;= 0){</span>
+<span class="fc" id="L122">            this.receitas += valor;</span>
+        }
+<span class="fc" id="L124">    }</span>
+
+    public void setDespesas(double valor) {
+<span class="nc bnc" id="L127" title="All 2 branches missed.">        if(valor &gt;= 0){</span>
+<span class="nc" id="L128">            this.despesas += valor;</span>
+        }
+<span class="nc" id="L130">    }</span>
+
+    public void setBanco(Banco banco){
+<span class="nc" id="L133">        this.despesas = banco.getDespesas();</span>
+<span class="nc" id="L134">        this.receitas = banco.getReceitas();</span>
+<span class="nc" id="L135">    }</span>
+
+    /**
+     * Singleton que só permite uma instância do objeto ser criada, quando o atributo estático instancia tem o valor nulo.
+     * @return
+     */
+    public static Banco getInstancia() {
+<span class="fc bfc" id="L142" title="All 2 branches covered.">        if (instancia == null) {</span>
+<span class="fc" id="L143">            instancia = new Banco();</span>
+        }
+<span class="fc" id="L145">        return instancia;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

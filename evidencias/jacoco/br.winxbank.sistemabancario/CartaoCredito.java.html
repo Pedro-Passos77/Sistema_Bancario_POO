@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CartaoCredito.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemabancario</a> &gt; <span class="el_source">CartaoCredito.java</span></div><h1>CartaoCredito.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemabancario;
+
+import br.winxbank.tempo.Ano;
+
+import java.util.Scanner;
+
+/**
+ * @author Carol
+ * Esta classe é responsável por representar uma entidade CartaoCredito.
+ */
+public class CartaoCredito extends Cartao implements OperacoesAutomaticas{
+
+    private double fatura;
+
+    private int indexMesDaFatura;
+    private boolean faturaPaga;
+    private double limite;
+
+    /**
+     * Construtor padrão do cartão de crédito
+     * @param numero
+     * @param csv
+     */
+    public CartaoCredito(int numero, int csv) {
+<span class="fc" id="L25">        super(numero, csv);</span>
+<span class="fc" id="L26">        this.limite = 1000; //as contas correntes iniciam com esse limite quando criadas pela primeira vez</span>
+<span class="fc" id="L27">    }</span>
+
+
+    /**
+     * Construtor alternativo para leitura de json.
+     * @param fatura
+     * @param indexMesDaFatura
+     * @param faturaPaga
+     * @param limite
+     * @param numero
+     * @param csv
+     */
+    public CartaoCredito(double fatura, int indexMesDaFatura, boolean faturaPaga, double limite, int numero, int csv) {
+<span class="fc" id="L40">        super(numero, csv);</span>
+<span class="fc" id="L41">        this.fatura = fatura;</span>
+<span class="fc" id="L42">        this.indexMesDaFatura = indexMesDaFatura;</span>
+<span class="fc" id="L43">        this.faturaPaga = faturaPaga;</span>
+<span class="fc" id="L44">        this.limite = limite;</span>
+
+<span class="fc" id="L46">    }</span>
+
+    /**
+     * Método responsável por creditar um valor da fatura do cartão de crédito.
+     * Quando esse método for chamado, é atribuído um mês referente àquela fatura.
+     * @param valor
+     */
+    public void creditar(double valor){
+<span class="fc bfc" id="L54" title="All 4 branches covered.">        if (!Double.isFinite(valor) || valor &lt; 0) throw new IllegalArgumentException(&quot;Valor inválido&quot;);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (valor + fatura &gt; limite) return;</span>
+<span class="fc" id="L56">        setFatura(valor);</span>
+<span class="fc" id="L57">        this.indexMesDaFatura = Ano.getInstancia().getIndexMesAtual();</span>
+
+<span class="fc" id="L59">    }</span>
+
+    /**
+     * Método responsável por ajustar o limite do cartão
+     */
+    public void ajustarLimite(){
+<span class="fc" id="L65">        Scanner sc = new Scanner(System.in);</span>
+<span class="fc" id="L66">        System.out.println(&quot;Digite o valor do limite do seu cartão que deseja ajustar: &quot;);</span>
+<span class="fc" id="L67">        double novoLimite = sc.nextDouble();</span>
+<span class="pc bpc" id="L68" title="1 of 4 branches missed.">        if (!Double.isFinite(novoLimite) || novoLimite &lt; 0) throw new IllegalArgumentException(&quot;Limite inválido&quot;);</span>
+<span class="fc" id="L69">        this.limite = novoLimite;</span>
+
+<span class="fc" id="L71">    }</span>
+
+    /**
+     * Setter com regra de negócio de que se o valor setado for menor ou igual ao limite, permitir modificação.
+     * Além disso, há mudança de status de fatura paga dependendo do valor setado no momento neste setter.
+     * @param valor
+     */
+    public void setFatura(double valor) {
+<span class="fc bfc" id="L79" title="All 2 branches covered.">        if(valor + fatura &lt;= this.limite){</span>
+<span class="fc" id="L80">            this.fatura += valor;</span>
+        }
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        if(this.fatura &lt;= 0){</span>
+<span class="fc" id="L83">            this.faturaPaga = true;</span>
+<span class="fc" id="L84">        }</span>
+        else{
+<span class="fc" id="L86">            this.faturaPaga = false;</span>
+        }
+<span class="fc" id="L88">    }</span>
+
+    public double getFatura() {
+<span class="fc" id="L91">        return fatura;</span>
+    }
+
+    /**
+     * Método responsável por cobrar jurus de uma fatura conforme meses passados.
+     */
+    public void cobrarJurus(){
+<span class="fc" id="L98">        int mes = Ano.getInstancia().getIndexMesAtual();</span>
+<span class="fc bfc" id="L99" title="All 4 branches covered.">        if (!faturaPaga &amp;&amp; mes != indexMesDaFatura){</span>
+<span class="fc" id="L100">            double faturaAnterior = this.fatura;</span>
+<span class="fc" id="L101">            this.fatura += faturaAnterior * taxaJurus / 100;</span>
+<span class="fc" id="L102">            indexMesDaFatura = mes;</span>
+<span class="fc" id="L103">            movimentacaoBancaria(this.fatura - faturaAnterior);</span>
+        }
+
+<span class="fc" id="L106">    }</span>
+
+    /**
+     * Método responsável por gerar receita ao banco do valor pago a mais da cobrança de jurus em cima de uma fatura.
+     * @param valor
+     */
+    public void movimentacaoBancaria(double valor) {
+<span class="fc" id="L113">        Banco.getInstancia().setReceitas(valor);</span>
+<span class="fc" id="L114">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroDeClientes.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemaclientes</a> &gt; <span class="el_source">RegistroDeClientes.java</span></div><h1>RegistroDeClientes.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemaclientes;
+
+import br.winxbank.sistemabancario.*;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import java.text.DecimalFormat;
+
+/**
+ * @author Natália
+ * Esta classe é responsável por administrar um registro de clientes.
+ */
+<span class="fc" id="L14">public class RegistroDeClientes {</span>
+
+    private static RegistroDeClientes instancia;
+<span class="fc" id="L17">    private ArrayList&lt;Cliente&gt; clientes = new ArrayList&lt;Cliente&gt;();</span>
+
+    /**
+     * Este método é responsável por cadastrar um cliente no registro de clientes.
+     * Se o cliente criar uma conta com mais de 100 mil, ele se torna ClienteWix.
+     */
+    public void cadastrarCliente(){
+<span class="fc" id="L24">        Scanner sc = new Scanner(System.in);</span>
+<span class="fc" id="L25">        System.out.println(&quot;Você está cadastrando um cliente\nDigite o nome:&quot;);</span>
+<span class="fc" id="L26">        String nome = sc.nextLine();</span>
+<span class="fc" id="L27">        System.out.println(&quot;Digite o cpf:&quot;);</span>
+<span class="fc" id="L28">        String cpf = sc.nextLine();</span>
+<span class="fc" id="L29">        boolean cpfExistente = checarCpf(cpf);</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if(!cpfExistente){</span>
+<span class="fc" id="L31">            Cliente cliente = new Cliente(nome, cpf);</span>
+<span class="fc" id="L32">            Conta conta = Banco.getInstancia().abrirNovaConta();</span>
+<span class="fc" id="L33">            cliente.setContas(conta);</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">            if(conta.getSaldo() &gt;= 100000){</span>
+<span class="fc" id="L35">                System.out.println(&quot;Parabéns, você tem direito a ser ClienteWinx!&quot;);</span>
+<span class="fc" id="L36">                ClienteWinx clienteWinx = new ClienteWinx(nome, cpf, 0);</span>
+<span class="fc" id="L37">                Movimentacao movimentacao = new Movimentacao(conta.getSaldo(), Movimentacao.TipoDaMovimentacao.ENTRADA);</span>
+<span class="fc" id="L38">                conta.setExtrato(movimentacao);</span>
+<span class="fc" id="L39">                clienteWinx.setContas(conta);</span>
+<span class="fc" id="L40">                clientes.add(clienteWinx);</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">                if(conta.getClass() == ContaPoupanca.class){</span>
+<span class="fc" id="L42">                    ((ContaPoupanca) conta).setInformeRendimento(movimentacao);</span>
+                }
+<span class="fc" id="L44">            }</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">            else if(conta.getSaldo() &lt; 100000) {</span>
+<span class="fc" id="L46">                Movimentacao movimentacao = new Movimentacao(conta.getSaldo(), Movimentacao.TipoDaMovimentacao.ENTRADA);</span>
+<span class="fc" id="L47">                conta.setExtrato(movimentacao);</span>
+<span class="fc" id="L48">                clientes.add(cliente);</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">                if(conta.getClass() == ContaPoupanca.class){</span>
+<span class="fc" id="L50">                    ((ContaPoupanca) conta).setInformeRendimento(movimentacao);</span>
+                }
+            }
+<span class="fc" id="L53">        }else{</span>
+<span class="fc" id="L54">            System.out.println(&quot;Usuario nao pode ser criado. CPF ja existente no registro.&quot;);</span>
+        }
+<span class="fc" id="L56">    }</span>
+
+    /**
+     * Este método é responsável por atualizar dados de um cliente do registro de clientes
+     * @param cliente
+     */
+    public void atualizarCliente(Cliente cliente) throws InterruptedException {
+<span class="fc" id="L63">        System.out.println(&quot;Seu usuario está sendo atualizado...&quot;);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        for(int i = 0; i &lt; clientes.size(); i++){</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">            if(clientes.get(i).cpf.equals(cliente.cpf)){</span>
+<span class="fc" id="L66">                clientes.remove(clientes.get(i));</span>
+<span class="fc" id="L67">                clientes.add(cliente);</span>
+            }
+
+        }
+
+<span class="fc" id="L72">    }</span>
+
+    /**
+     * Este método é responsável por remover um cliente do registro de clientes.
+     * @param cliente
+     */
+    public void removerCliente(Cliente cliente){
+<span class="fc" id="L79">        System.out.println(&quot;Seu usuario está sendo apagado...&quot;);</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        for(int i = 0; i &lt; this.clientes.size(); i++){</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">            if(this.clientes.get(i).cpf.equals(cliente.cpf)){</span>
+<span class="fc" id="L82">                this.clientes.remove(this.clientes.get(i));</span>
+            }
+        }
+<span class="fc" id="L85">    }</span>
+
+    /**
+     * Método responsável por checar se o cpf já existe no registro.
+     * @param cpf
+     * @return
+     */
+    public boolean checarCpf(String cpf){
+<span class="fc bfc" id="L93" title="All 2 branches covered.">        for (Cliente cliente : clientes){</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">            if(cliente.cpf.equals(cpf)){</span>
+<span class="fc" id="L95">                return true;</span>
+            }
+        }
+<span class="fc" id="L98">        return false;</span>
+    }
+
+    /**
+     * Este método é responsável por visualizar contas de um determinado cliente.
+     * @param cliente
+     */
+    public void visualizarContas(Cliente cliente){
+<span class="fc bfc" id="L106" title="All 2 branches covered.">        for(Conta conta : cliente.getContas()){</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">            if(conta.getClass() == ContaPoupanca.class){</span>
+<span class="fc" id="L108">                System.out.println(&quot;[ Conta&quot; + ((ContaPoupanca) conta).getTipoDaConta() + &quot; no: &quot; + conta.getNumeroConta() + &quot; | Saldo: &quot; + new DecimalFormat(&quot;0.00&quot;).format( conta.getSaldo()) + &quot; | DividaEmprestimo: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getDividaDeEmprestimo()) + &quot; | Cartao Debito no: &quot; + conta.getCartao().getNumero() +&quot;| csv: &quot;+ conta.getCartao().getCsv() + &quot; ]&quot;);</span>
+<span class="fc" id="L109">            }</span>
+            else{
+<span class="fc" id="L111">                System.out.println(&quot;[ Conta&quot; + ((ContaCorrente) conta).getTipoDaConta() + &quot;no: &quot; + conta.getNumeroConta() + &quot; | Saldo: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getSaldo()) + &quot; | DividaEmprestimo: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getDividaDeEmprestimo()) + &quot; | Cartao Debito no: &quot; + conta.getCartao().getNumero() +&quot;| csv: &quot;+ conta.getCartao().getCsv() + &quot; | Cartao Credito no: &quot; + ((ContaCorrente) conta).getCartaoCredito().getNumero() + &quot;| csv: &quot;+ ((ContaCorrente) conta).getCartaoCredito().getCsv() + &quot;| fatura: &quot;+  new DecimalFormat(&quot;0.00&quot;).format(((ContaCorrente) conta).getCartaoCredito().getFatura()) +&quot; ]&quot;);</span>
+            }
+        }
+<span class="fc" id="L114">    }</span>
+
+    /**
+     * Este método é responsável por visualizar detalhes de um cliente do registro a partir do seu CPF.
+     * @param cpf
+     */
+    public void visualizarDetalhesDoCliente(String cpf){
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        for(Cliente cliente : clientes){</span>
+<span class="fc bfc" id="L122" title="All 4 branches covered.">            if(cliente.getClass() == ClienteWinx.class &amp;&amp; cliente.cpf.equals(cpf)){</span>
+<span class="fc" id="L123">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot; | CPF: &quot; + cliente.getCpf() + &quot; | Pontos por compra: &quot; + ((ClienteWinx) cliente).getPontosDeCompra() + &quot;\nContas:&quot;);</span>
+<span class="fc" id="L124">                visualizarContas(cliente);</span>
+<span class="fc" id="L125">            }</span>
+<span class="fc bfc" id="L126" title="All 4 branches covered.">            else if(cliente.getClass() == Cliente.class &amp;&amp; cliente.cpf.equals(cpf)){</span>
+<span class="fc" id="L127">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot;| CPF: &quot; + cliente.getCpf() + &quot;\nContas:&quot;);</span>
+<span class="fc" id="L128">                visualizarContas(cliente);</span>
+            }
+        }
+<span class="fc" id="L131">    }</span>
+
+    /**
+     * Este método é responsável por retornar um cliente do registro a partir do CPF.
+     * @param cpf
+     * @return Cliente
+     */
+    public Cliente retornarCliente(String cpf){
+<span class="fc bfc" id="L139" title="All 2 branches covered.">        for (Cliente cliente : clientes) {</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">            if(clientes.get(0) == null){</span>
+<span class="fc" id="L141">                throw new NullPointerException(&quot;A lista esta nula, nao foi possivel buscar cliente&quot;);</span>
+            }
+<span class="fc bfc" id="L143" title="All 2 branches covered.">            else if (cliente.cpf.equals(cpf)) {</span>
+<span class="fc" id="L144">                return cliente;</span>
+            }
+        }
+<span class="fc" id="L147">        return null;</span>
+    }
+
+    /**
+     * Este método é responsável por exibir a lista de clientes registrados.
+     */
+    public void printarListaDeClientes(){
+<span class="fc" id="L154">        System.out.println(&quot;------------------ Clientes --------------------&quot;);</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        for(Cliente cliente : clientes){</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">            if(cliente.getClass() == ClienteWinx.class){</span>
+<span class="fc" id="L157">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot; | CPF: &quot; + cliente.getCpf() + &quot; | Pontos por compra: &quot; + ((ClienteWinx) cliente).getPontosDeCompra() + &quot;\nContas:&quot;);</span>
+<span class="fc" id="L158">            }</span>
+<span class="fc bfc" id="L159" title="All 2 branches covered.">            else if(cliente.getClass() == Cliente.class){</span>
+<span class="fc" id="L160">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot;| CPF: &quot; + cliente.getCpf() + &quot;\nContas:&quot;);</span>
+
+            }
+<span class="fc" id="L163">            visualizarContas(cliente);</span>
+<span class="fc" id="L164">            System.out.println(&quot;------------------------------------------------&quot;);</span>
+
+        }
+<span class="fc" id="L167">    }</span>
+
+    /**
+     * Método responsável por resetar o registro de clientes.
+     */
+    public void limparListaDeClientes(){
+<span class="fc" id="L173">        clientes.clear();</span>
+<span class="fc" id="L174">    }</span>
+
+    /**
+     * Método responsável por adicionar uma coleção inteira ao atributo do tipo ArrayList de clientes da classe para carregar dados registrados em um arquivo de outras vezes que o programa foi executado.
+     * @param clientes
+     */
+    public void setClientes(ArrayList&lt;Cliente&gt; clientes) {
+<span class="fc" id="L181">        this.clientes.addAll(clientes);</span>
+<span class="fc" id="L182">    }</span>
+
+
+    public ArrayList&lt;Cliente&gt; getClientes() {
+<span class="fc" id="L186">        return clientes;</span>
+    }
+
+    /**
+     * Singleton que só permite uma instância do objeto ser criada, quando o atributo estático instancia tem o valor nulo.
+     */
+    public static RegistroDeClientes getInstancia() {
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        if (instancia == null) {</span>
+<span class="fc" id="L194">            instancia = new RegistroDeClientes();</span>
+        }
+<span class="fc" id="L196">        return instancia;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

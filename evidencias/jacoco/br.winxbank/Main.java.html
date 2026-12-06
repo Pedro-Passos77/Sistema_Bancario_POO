@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package br.winxbank;
+
+import br.winxbank.exception.*;
+import br.winxbank.repository.ArquivoBanco;
+import br.winxbank.repository.ArquivoDeClientes;
+import br.winxbank.repository.ArquivoDeMesAtual;
+import br.winxbank.sistemabancario.*;
+import br.winxbank.sistemaclientes.Cliente;
+import br.winxbank.sistemaclientes.ClienteWinx;
+import br.winxbank.sistemaclientes.RegistroDeClientes;
+import br.winxbank.tempo.Ano;
+
+import java.io.*;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+/**
+ * @author Natália, Dani, Carol
+ * Classe de execução do programa.
+ */
+<span class="nc" id="L21">public class Main {</span>
+
+    public static void visualizarClienteAtual(Cliente clienteAtual){
+<span class="nc" id="L24">        System.out.println(&quot;------------------------------------------------&quot;);</span>
+<span class="nc" id="L25">        System.out.println(&quot;Cliente atual: &quot;);</span>
+<span class="nc" id="L26">        RegistroDeClientes.getInstancia().visualizarDetalhesDoCliente(clienteAtual.getCpf()) ;</span>
+<span class="nc" id="L27">        System.out.println(&quot;------------------------------------------------&quot;);</span>
+<span class="nc" id="L28">    }</span>
+    public static void main(String[] args) throws InterruptedException, IOException, ClassNotFoundException {
+<span class="nc" id="L30">        int decisao = 1;</span>
+<span class="nc" id="L31">        Cliente clienteAtual = new Cliente();</span>
+<span class="nc" id="L32">        ArquivoDeClientes.getInstancia().readjason();</span>
+<span class="nc" id="L33">        ArquivoDeMesAtual.getInstancia().lerMesAtual();</span>
+<span class="nc" id="L34">        ArquivoBanco.getInstancia().construirBanco();</span>
+<span class="nc" id="L35">        RegistroDeClientes.getInstancia().printarListaDeClientes();</span>
+<span class="nc bnc" id="L36" title="All 38 branches missed.">            while (decisao == 1 || decisao == 2 || decisao == 3 || decisao == 4 || decisao == 5 || decisao == 6 || decisao == 7 || decisao == 8 || decisao == 9 || decisao == 10 || decisao == 11 || decisao == 12 || decisao == 13 || decisao == 14 || decisao == 15 || decisao == 16 || decisao == 17 || decisao == 18 || decisao == 19){</span>
+<span class="nc" id="L37">                Scanner sc = new Scanner(System.in);</span>
+<span class="nc bnc" id="L38" title="All 2 branches missed.">                if(clienteAtual.getNome() != null){</span>
+<span class="nc" id="L39">                    visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L40">                    System.out.println(&quot;Mes atual: &quot; + Ano.getInstancia().getMesAtual());</span>
+<span class="nc" id="L41">                    System.out.println(&quot;          Bem-vindo ao WinxBank!\n      Ola, &quot;+ clienteAtual.getNome() + &quot; Digite o que deseja fazer:\n----------------- MENU INICIAL ----------------- \n0 - (encerrar programa) \n1 - (criar um usuario) \n2 - (logar em um usuario)\n--------------------- MENU ---------------------\n3 - (abrir conta)\n4 - (fechar conta)\n5 - (apagar usuario)\n6 - (depositar)\n7 - (comprar)\n8 - (fazer pix)\n9 - (sacar)\n10 - (pagar fatura)\n11 - (ajustar limite)\n12 - (pagar parcela emprestimo)\n13 - (requisitar emprestimo)\n14 - (converter pontos em saldo)\n15 - (gerar extrato)\n16 - (gerar informe rendimento)\n17 - (exibir clientes)\n18 - (limpar clientes)\n19 - (visualizar dados do banco)&quot;);</span>
+
+<span class="nc" id="L43">                }</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">                else if(clienteAtual.getNome() == null){</span>
+<span class="nc" id="L45">                    System.out.println(&quot;------------------------------------------------&quot;);</span>
+<span class="nc" id="L46">                    System.out.println(&quot;Mes atual: &quot; + Ano.getInstancia().getMesAtual());</span>
+<span class="nc" id="L47">                    System.out.println(&quot;             Bem-vindo ao WinxBank!\n           Digite o que deseja fazer:\n----------------- MENU INICIAL -----------------\n1 - (criar um usuario) \n2 - (logar em um usuario)\n------------------------------------------------&quot;);</span>
+                }
+                try {
+<span class="nc" id="L50">                    decisao =  sc.nextInt();</span>
+<span class="nc" id="L51">                    Ano.getInstancia().fazerMesPassar();</span>
+<span class="nc bnc" id="L52" title="All 20 branches missed.">                    switch (decisao){</span>
+                        // ----------------- MENU INICIAL ----------------- OBS: Antes e depois de haver usuario logado
+                        case 1: // CADASTRAR USUARIO
+<span class="nc" id="L55">                            RegistroDeClientes.getInstancia().cadastrarCliente();</span>
+<span class="nc" id="L56">                            RegistroDeClientes.getInstancia().printarListaDeClientes();</span>
+<span class="nc" id="L57">                            break;</span>
+                        case 2: // LOGAR
+<span class="nc" id="L59">                            RegistroDeClientes.getInstancia().printarListaDeClientes();</span>
+<span class="nc" id="L60">                            System.out.println(&quot;Digite o cpf do usuario que deseja logar:&quot;);</span>
+<span class="nc" id="L61">                            sc.nextLine();</span>
+<span class="nc" id="L62">                            String cpf = sc.nextLine();</span>
+                            try{
+<span class="nc" id="L64">                                Cliente cliente = RegistroDeClientes.getInstancia().retornarCliente(cpf);</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">                                if(cliente.getClass() == ClienteWinx.class){</span>
+<span class="nc" id="L66">                                    clienteAtual = new ClienteWinx(cliente);</span>
+<span class="nc" id="L67">                                    clienteAtual.setContas(cliente.getContas());</span>
+<span class="nc" id="L68">                                }</span>
+                                else{
+<span class="nc" id="L70">                                    clienteAtual = new Cliente(cliente);</span>
+<span class="nc" id="L71">                                    clienteAtual.setContas(cliente.getContas());</span>
+                                }
+<span class="nc" id="L73">                            }catch (NullPointerException e){</span>
+<span class="nc" id="L74">                                System.out.println(&quot;Cliente inexistente.&quot;);</span>
+                            }
+<span class="nc" id="L76">                            break;</span>
+                        // --------------------- MENU --------------------- OBS: Depois de haver usuario logado
+                        case 3: // ABRIR CONTA
+                            try {
+<span class="nc bnc" id="L80" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L81">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+                                try {
+<span class="nc" id="L84">                                    Conta conta = Banco.getInstancia().abrirNovaConta();</span>
+<span class="nc" id="L85">                                    Movimentacao movimentacao = new Movimentacao(conta.getSaldo(), Movimentacao.TipoDaMovimentacao.ENTRADA);</span>
+<span class="nc" id="L86">                                    conta.setExtrato(movimentacao);</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">                                    if(conta.getClass() == ContaPoupanca.class){</span>
+<span class="nc" id="L88">                                        ((ContaPoupanca) conta).setInformeRendimento(movimentacao);</span>
+                                    }
+<span class="nc" id="L90">                                    clienteAtual.setContas(conta);</span>
+<span class="nc bnc" id="L91" title="All 4 branches missed.">                                    if(conta.getSaldo() &gt;= 100000 || clienteAtual.acessarContas().getSaldo() &gt;= 100000){</span>
+<span class="nc" id="L92">                                        System.out.println(&quot;Parabens, voce tem direito a ser ClienteWinx!&quot;);</span>
+<span class="nc" id="L93">                                        ClienteWinx clienteWinx = new ClienteWinx(clienteAtual.getNome(), clienteAtual.getCpf(), 0);</span>
+<span class="nc" id="L94">                                        clienteWinx.setContas(clienteAtual.getContas());</span>
+<span class="nc" id="L95">                                        clienteAtual = clienteWinx;</span>
+                                    }
+<span class="nc" id="L97">                                }catch (NullPointerException e){</span>
+<span class="nc" id="L98">                                    System.out.println(&quot;Opcao invalida. Digite outro valor.&quot;);</span>
+                                }finally {
+<span class="nc" id="L100">                                    RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+                                }
+<span class="nc" id="L102">                            }catch (YouAreNotLoggedInException e){</span>
+<span class="nc" id="L103">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L105">                            break;</span>
+                        case 4: // FECHAR CONTA
+                            try {
+<span class="nc bnc" id="L108" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L109">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L111">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L112">                                Banco.getInstancia().fecharConta(clienteAtual);</span>
+<span class="nc" id="L113">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L114">                            }catch (BankAccountNotFoundException | YouAreNotLoggedInException e){</span>
+<span class="nc" id="L115">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L117">                            break;</span>
+                        case 5: // APAGAR USUARIO
+                            try {
+<span class="nc bnc" id="L120" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L121">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L123">                                RegistroDeClientes.getInstancia().removerCliente(clienteAtual);</span>
+<span class="nc" id="L124">                                clienteAtual = new Cliente();</span>
+<span class="nc" id="L125">                            }catch (YouAreNotLoggedInException e){</span>
+<span class="nc" id="L126">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L128">                            break;</span>
+                        case 6: // DEPOSITAR
+                            try {
+<span class="nc bnc" id="L131" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L132">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L134">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L135">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja depositar:&quot;);</span>
+<span class="nc" id="L136">                                int numeroConta = sc.nextInt();</span>
+
+<span class="nc" id="L138">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L140">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L142">                                System.out.println(&quot;Digite o valor que deseja depositar na sua conta:&quot;);</span>
+<span class="nc" id="L143">                                double valor = sc.nextDouble();</span>
+<span class="nc" id="L144">                                conta.depositar(valor);</span>
+<span class="nc" id="L145">                                Movimentacao movimentacao = new Movimentacao(valor, Movimentacao.TipoDaMovimentacao.ENTRADA);</span>
+<span class="nc" id="L146">                                conta.setExtrato(movimentacao);</span>
+<span class="nc" id="L147">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L148">                            }catch (BankAccountNotFoundException | YouAreNotLoggedInException e){</span>
+<span class="nc" id="L149">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L151">                            break;</span>
+                        case 7: // COMPRAR
+                            try {
+<span class="nc bnc" id="L154" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L155">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L157">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L158">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja realizar a compra:&quot;);</span>
+<span class="nc" id="L159">                                int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L160">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L162">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L164">                                System.out.println(&quot;Digite o valor da sua compra:&quot;);</span>
+<span class="nc" id="L165">                                double valorCompra = sc.nextDouble();</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">                                if(valorCompra &gt; conta.getSaldo()){</span>
+<span class="nc" id="L167">                                    throw new ValueIsHigherThanBalanceException();</span>
+                                }
+<span class="nc bnc" id="L169" title="All 2 branches missed.">                                if(clienteAtual.getClass() == ClienteWinx.class){</span>
+<span class="nc" id="L170">                                    ((ClienteWinx) clienteAtual).obterPontosDeCompra();</span>
+                                }
+<span class="nc" id="L172">                                conta.comprar(valorCompra);</span>
+<span class="nc" id="L173">                                Movimentacao movimentacao = new Movimentacao(valorCompra, Movimentacao.TipoDaMovimentacao.SAIDA);</span>
+<span class="nc" id="L174">                                conta.setExtrato(movimentacao);</span>
+<span class="nc" id="L175">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+
+<span class="nc" id="L177">                            }catch (BankAccountNotFoundException | ValueIsHigherThanBalanceException | YouAreNotLoggedInException e){</span>
+<span class="nc" id="L178">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L180">                            break;</span>
+                        case 8: // FAZER PIX
+                            try {
+<span class="nc bnc" id="L183" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L184">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L186">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L187">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja selecionar para retirada de saldo:&quot;);</span>
+<span class="nc" id="L188">                                int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L189">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L191">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L193">                                System.out.println(&quot;Digite o numero da CPF de quem deseja fazer o pix:&quot;);</span>
+<span class="nc" id="L194">                                sc.nextLine();</span>
+<span class="nc" id="L195">                                String cpf2 = sc.nextLine();</span>
+<span class="nc" id="L196">                                Cliente cliente2 = RegistroDeClientes.getInstancia().retornarCliente(cpf2);</span>
+<span class="nc bnc" id="L197" title="All 2 branches missed.">                                if(cliente2 == null){</span>
+<span class="nc" id="L198">                                    throw new ClientNotFoundException();</span>
+                                }
+<span class="nc" id="L200">                                RegistroDeClientes.getInstancia().visualizarDetalhesDoCliente(cpf2);</span>
+<span class="nc" id="L201">                                System.out.println(&quot;Digite o numero da conta de quem deseja fazer o pix:&quot;);</span>
+<span class="nc" id="L202">                                int numConta = sc.nextInt();</span>
+<span class="nc" id="L203">                                Conta conta2 = cliente2.selecionarConta(numConta);</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">                                if(conta2 == null){</span>
+<span class="nc" id="L205">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L207">                                System.out.println(&quot;Digite o valor do pix:&quot;);</span>
+<span class="nc" id="L208">                                double valor = sc.nextDouble();</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">                                if(valor &gt; conta2.getSaldo()){</span>
+<span class="nc" id="L210">                                    throw new ValueIsHigherThanBalanceException();</span>
+                                }
+<span class="nc" id="L212">                                conta.fazerPix(conta2, valor);</span>
+<span class="nc" id="L213">                                Movimentacao movimentacao = new Movimentacao(valor, Movimentacao.TipoDaMovimentacao.SAIDA);</span>
+<span class="nc" id="L214">                                Movimentacao movimentacao2 = new Movimentacao(valor, Movimentacao.TipoDaMovimentacao.ENTRADA);</span>
+<span class="nc" id="L215">                                conta.setExtrato(movimentacao);</span>
+<span class="nc" id="L216">                                conta2.setExtrato(movimentacao2);</span>
+<span class="nc" id="L217">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L218">                                RegistroDeClientes.getInstancia().atualizarCliente(cliente2);</span>
+<span class="nc" id="L219">                            }catch (ClientNotFoundException | BankAccountNotFoundException | YouAreNotLoggedInException | ValueIsHigherThanBalanceException e){</span>
+<span class="nc" id="L220">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L222">                            break;</span>
+                        case 9: // SACAR
+                            try {
+<span class="nc bnc" id="L225" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L226">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L228">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L229">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja gerar o extrato:&quot;);</span>
+<span class="nc" id="L230">                                int numeroConta3 = sc.nextInt();</span>
+<span class="nc" id="L231">                                Conta conta = clienteAtual.selecionarConta(numeroConta3);</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L233">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L235">                                System.out.println(&quot;Digite o valor do saque:&quot;);</span>
+<span class="nc" id="L236">                                double valorDoSaque = sc.nextDouble();</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">                                if(valorDoSaque &gt; conta.getSaldo()){</span>
+<span class="nc" id="L238">                                    throw new ValueIsHigherThanBalanceException();</span>
+                                }
+<span class="nc" id="L240">                                conta.sacar(valorDoSaque);</span>
+<span class="nc" id="L241">                                Movimentacao movimentacao = new Movimentacao(valorDoSaque, Movimentacao.TipoDaMovimentacao.SAIDA);</span>
+<span class="nc" id="L242">                                conta.setExtrato(movimentacao);</span>
+<span class="nc" id="L243">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L244">                            }catch (BankAccountNotFoundException | ValueIsHigherThanBalanceException | YouAreNotLoggedInException e){</span>
+<span class="nc" id="L245">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L247">                            break;</span>
+                        case 10: // PAGAR FATURA
+                            try{
+<span class="nc bnc" id="L250" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L251">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L253">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L254">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta corrente a qual deseja pagar a fatura:&quot;);</span>
+<span class="nc" id="L255">                                int numeroConta4 = sc.nextInt();</span>
+<span class="nc" id="L256">                                ContaCorrente contaCorrente = (ContaCorrente) clienteAtual.selecionarConta(numeroConta4);</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">                                if(contaCorrente == null){</span>
+<span class="nc" id="L258">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc bnc" id="L260" title="All 2 branches missed.">                                else if(contaCorrente.getClass() != ContaCorrente.class){</span>
+<span class="nc" id="L261">                                    throw new BankAccountIsNotCurrentAccountException();</span>
+                                }
+<span class="nc" id="L263">                                System.out.println(&quot;Digite o valor que deseja pagar da sua fatura:&quot;);</span>
+<span class="nc" id="L264">                                double valorPagoDaFatura = sc.nextDouble();</span>
+<span class="nc" id="L265">                                contaCorrente.pagarFatura(valorPagoDaFatura);</span>
+<span class="nc" id="L266">                                Movimentacao movimentacao = new Movimentacao(valorPagoDaFatura, Movimentacao.TipoDaMovimentacao.SAIDA);</span>
+<span class="nc" id="L267">                                contaCorrente.setExtrato(movimentacao);</span>
+<span class="nc" id="L268">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L269">                            }catch (BankAccountNotFoundException | BankAccountIsNotCurrentAccountException | YouAreNotLoggedInException e){</span>
+<span class="nc" id="L270">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L272">                            break;</span>
+                        case 11: // AJUSTAR LIMITE
+                            try{
+<span class="nc bnc" id="L275" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L276">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L278">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L279">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta corrente a qual deseja ajustar limite do cartao de credito:&quot;);</span>
+<span class="nc" id="L280">                                int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L281">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L283">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc bnc" id="L285" title="All 2 branches missed.">                                else if(conta.getClass() != ContaCorrente.class){</span>
+<span class="nc" id="L286">                                    throw new BankAccountIsNotCurrentAccountException();</span>
+                                }
+<span class="nc" id="L288">                                ((ContaCorrente) conta).getCartaoCredito().ajustarLimite();</span>
+<span class="nc" id="L289">                            }catch (BankAccountNotFoundException | BankAccountIsNotCurrentAccountException | YouAreNotLoggedInException e){</span>
+<span class="nc" id="L290">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L292">                            break;</span>
+                        case 12: // PAGAR PARCELA DE EMPRESTIMO
+                            try {
+<span class="nc bnc" id="L295" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L296">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L298">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L299">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja pagar parcela de emprestimo:&quot;);</span>
+<span class="nc" id="L300">                                int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L301">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L302" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L303">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L305">                                System.out.println(&quot;Digite o valor que deseja pagar:&quot;);</span>
+<span class="nc" id="L306">                                double valorParcelaEmprestimoPaga = sc.nextDouble();</span>
+<span class="nc" id="L307">                                conta.pagarParcelaDeEmprestimo(valorParcelaEmprestimoPaga);</span>
+<span class="nc" id="L308">                                Movimentacao movimentacao = new Movimentacao(valorParcelaEmprestimoPaga, Movimentacao.TipoDaMovimentacao.SAIDA);</span>
+<span class="nc" id="L309">                                conta.setExtrato(movimentacao);</span>
+<span class="nc" id="L310">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L311">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException e){</span>
+<span class="nc" id="L312">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L314">                            break;</span>
+                        case 13: // REQUISITAR EMPRESTIMO
+                            try {
+<span class="nc bnc" id="L317" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L318">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L320">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L321">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja requisitar emprestimo:&quot;);</span>
+<span class="nc" id="L322">                                int numeroConta6 = sc.nextInt();</span>
+<span class="nc" id="L323">                                Conta conta7 = clienteAtual.selecionarConta(numeroConta6);</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">                                if(conta7 == null){</span>
+<span class="nc" id="L325">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L327">                                System.out.println(&quot;Digite o valor do emprestimo que deseja requisitar:&quot;);</span>
+<span class="nc" id="L328">                                double valorEmprestimoRequisitado = sc.nextDouble();</span>
+<span class="nc" id="L329">                                conta7.requisitarEmprestimo(valorEmprestimoRequisitado);</span>
+<span class="nc" id="L330">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L331">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException e){</span>
+<span class="nc" id="L332">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L334">                            break;</span>
+                        case 14: // CONVERTER PONTOS EM SALDO
+                            try{
+<span class="nc bnc" id="L337" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L338">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc bnc" id="L340" title="All 2 branches missed.">                                else if(clienteAtual.getClass() != ClienteWinx.class){</span>
+<span class="nc" id="L341">                                    throw new ClientFoundIsNotClientWinxException();</span>
+                                }
+<span class="nc bnc" id="L343" title="All 2 branches missed.">                                else if(((ClienteWinx) clienteAtual).getPontosDeCompra() == 0){</span>
+<span class="nc" id="L344">                                    throw new NotEnaughPurchasePoints();</span>
+                                }
+<span class="nc" id="L346">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L347">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja converter pontos em saldo&quot;);</span>
+<span class="nc" id="L348">                                int numeroConta7 = sc.nextInt();</span>
+<span class="nc" id="L349">                                Conta conta8 = clienteAtual.selecionarConta(numeroConta7);</span>
+<span class="nc bnc" id="L350" title="All 2 branches missed.">                                if(conta8 == null){</span>
+<span class="nc" id="L351">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L353">                                ((ClienteWinx) clienteAtual).converterPontosEmSaldo(conta8);</span>
+<span class="nc" id="L354">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
+<span class="nc" id="L355">                            }catch (YouAreNotLoggedInException | ClientFoundIsNotClientWinxException | NotEnaughPurchasePoints | BankAccountNotFoundException e){</span>
+<span class="nc" id="L356">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L358">                            break;</span>
+                        case 15: // GERAR EXTRATO
+                            try {
+<span class="nc bnc" id="L361" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L362">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L364">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L365">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja gerar extrato:&quot;);</span>
+<span class="nc" id="L366">                                int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L367">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L368" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L369">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc" id="L371">                                conta.gerarExtrato();</span>
+<span class="nc" id="L372">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException e){</span>
+<span class="nc" id="L373">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L375">                            break;</span>
+                        case 16: // GERAR INFORME DE RENDIMENTO
+                            try {
+<span class="nc bnc" id="L378" title="All 2 branches missed.">                                if(clienteAtual.getCpf() == null){</span>
+<span class="nc" id="L379">                                    throw new YouAreNotLoggedInException();</span>
+                                }
+<span class="nc" id="L381">                                visualizarClienteAtual(clienteAtual);</span>
+<span class="nc" id="L382">                                System.out.println(&quot;Visualize suas contas acima. Digite o numero da conta que deseja gerar extrato:&quot;);</span>
+<span class="nc" id="L383">                                int numeroConta = sc.nextInt();</span>
+<span class="nc" id="L384">                                Conta conta = clienteAtual.selecionarConta(numeroConta);</span>
+<span class="nc bnc" id="L385" title="All 2 branches missed.">                                if(conta == null){</span>
+<span class="nc" id="L386">                                    throw new BankAccountNotFoundException();</span>
+                                }
+<span class="nc bnc" id="L388" title="All 2 branches missed.">                                else if(conta.getClass() != ContaPoupanca.class){</span>
+<span class="nc" id="L389">                                    throw new BankAccountIsNotSavingsAccountException();</span>
+                                }
+                                try {
+<span class="nc" id="L392">                                    ((ContaPoupanca) conta).gerarInformeRendimento();</span>
+<span class="nc" id="L393">                                }catch (ClassCastException e){</span>
+<span class="nc" id="L394">                                    System.out.println(&quot;Conta bancaria nao e poupanca.&quot;);</span>
+                                }
+
+<span class="nc" id="L397">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException | BankAccountIsNotSavingsAccountException e){</span>
+<span class="nc" id="L398">                                System.out.println(e.getMessage());</span>
+                            }
+<span class="nc" id="L400">                            break;</span>
+                        case 17: // EXIBIR LISTA DE CLIENTES
+<span class="nc" id="L402">                            RegistroDeClientes.getInstancia().printarListaDeClientes();</span>
+<span class="nc" id="L403">                            break;</span>
+                        case 18: // RESETAR LISTA DE CLIENTES
+<span class="nc" id="L405">                            RegistroDeClientes.getInstancia().limparListaDeClientes();</span>
+<span class="nc" id="L406">                            break;</span>
+                        case 19: // EXIBIR DADOS DO BANCO
+<span class="nc" id="L408">                            Banco.getInstancia().printarBanco();</span>
+<span class="nc" id="L409">                            break;</span>
+                        default:
+                            break;
+                    }
+<span class="nc" id="L413">                }catch (InputMismatchException e){</span>
+<span class="nc" id="L414">                    System.out.println(&quot;Opcao invalida. Digite um novo valor.&quot;);</span>
+                }finally {
+<span class="nc" id="L416">                    ArquivoDeClientes.getInstancia().escreverJson(RegistroDeClientes.getInstancia().getClientes());</span>
+<span class="nc" id="L417">                    ArquivoDeMesAtual.getInstancia().escreverMesAtual();</span>
+<span class="nc" id="L418">                    ArquivoBanco.getInstancia().atualizarArquivo(Banco.getInstancia());</span>
+                }
+            }
+<span class="nc" id="L421">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

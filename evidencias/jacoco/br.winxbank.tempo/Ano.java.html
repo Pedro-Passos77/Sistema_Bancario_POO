@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Ano.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.tempo</a> &gt; <span class="el_source">Ano.java</span></div><h1>Ano.java</h1><pre class="source lang-java linenums">package br.winxbank.tempo;
+
+import br.winxbank.sistemabancario.Banco;
+
+/**
+ * @author Dani
+ * Esta classe é responsável por representar e controlar o passar dos meses de um ano.
+ */
+<span class="fc" id="L9">public class Ano {</span>
+
+    private static Ano instancia;
+    private String mesAtual;
+    private int indexMesAtual;
+<span class="fc" id="L14">    private String[] meses = {&quot;Janeiro&quot;, &quot;Fevereiro&quot;, &quot;Marco&quot;, &quot;Abril&quot;, &quot;Maio&quot;, &quot;Junho&quot;, &quot;Julho&quot;, &quot;Agosto&quot;, &quot;Setembro&quot;, &quot;Outubro&quot;, &quot;Novembro&quot;, &quot;Dezembro&quot;};</span>
+<span class="fc" id="L15">    private static long count = 0;</span>
+
+    /**
+     * Este método é responsável por fazer os meses do ano passar conforme um index de uma lista de meses que incrementa na medida em que o ususario interaje com o programa.
+     * Se o atributo contador for multiplo de 5, o index muda e o valor do mês atual também muda. Este controle foi atribuído para que os meses não passem tão rápido conforme cada loop.
+     * Além disso, caso o contador alcance o numero máximo que um long pode armazenar, este é zerado.
+     * @return indexMesAtual
+     */
+    public int fazerMesPassar(){
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if(count % 5 == 0){</span>
+<span class="nc bnc" id="L25" title="All 2 branches missed.">            if (this.indexMesAtual == 11){</span>
+<span class="nc" id="L26">                this.indexMesAtual = 0;</span>
+<span class="nc" id="L27">            }</span>
+            else{
+<span class="nc" id="L29">                this.indexMesAtual++;</span>
+            }
+<span class="nc" id="L31">            Banco.getInstancia().movimentarEntreBancoConta();</span>
+        }
+<span class="nc bnc" id="L33" title="All 2 branches missed.">        if(count == Long.MAX_VALUE){</span>
+<span class="nc" id="L34">            count = 0;</span>
+<span class="nc" id="L35">        }</span>
+        else{
+<span class="nc" id="L37">            count++;</span>
+        }
+<span class="nc" id="L39">        this.mesAtual = this.meses[this.indexMesAtual];</span>
+<span class="nc" id="L40">        return this.indexMesAtual;</span>
+    }
+
+
+    public String getMesAtual(){
+<span class="fc" id="L45">        return mesAtual;</span>
+    }
+
+    public int getIndexMesAtual() {
+<span class="fc" id="L49">        return indexMesAtual;</span>
+    }
+
+    /**
+     * setter usado para leitura de arquivo e atribuição do mes atual com base neste.
+     * @param mes
+     */
+    public void setMesAtual(String mes){
+<span class="fc" id="L57">        mesAtual = mes;</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        for(int i = 0; i &lt; meses.length; i++){</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">            if(mes.equals(meses[i])){</span>
+<span class="fc" id="L60">                indexMesAtual = i;</span>
+            }
+        }
+<span class="fc" id="L63">    }</span>
+
+    /**
+     * Singleton que só permite uma instância do objeto ser criada, quando o atributo estático instancia tem o valor nulo.
+     * @return
+     */
+    public static Ano getInstancia() {
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (instancia == null) {</span>
+<span class="fc" id="L71">            instancia = new Ano();</span>
+        }
+<span class="fc" id="L73">        return instancia;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

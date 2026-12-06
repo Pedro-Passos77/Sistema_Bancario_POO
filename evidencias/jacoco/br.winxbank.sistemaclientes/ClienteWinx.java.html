@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteWinx.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemaclientes</a> &gt; <span class="el_source">ClienteWinx.java</span></div><h1>ClienteWinx.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemaclientes;
+
+import br.winxbank.sistemabancario.Conta;
+import br.winxbank.sistemabancario.Movimentacao;
+
+/**
+ * @author Dani
+ * Esta classe é responsável por representar uma entidade ClienteWinx.
+ * Um tipo de cliente sem vantagens no banco.
+ */
+public class ClienteWinx extends Cliente{
+
+    private int pontosDeCompra;
+<span class="pc" id="L14">    private final int BONUSDECOMPRA = 3;</span>
+
+    /**
+     * Construtor padrão do cliente.
+     *
+     * @param nome
+     * @param cpf
+     */
+    public ClienteWinx(String nome, String cpf, int pontosDeCompra) {
+<span class="fc" id="L23">        super(nome, cpf);</span>
+<span class="fc" id="L24">        this.pontosDeCompra = pontosDeCompra;</span>
+<span class="fc" id="L25">    }</span>
+
+    /**
+     * Cosntrutor alternativo para salvar um determinado cliente atual no sistema de login.
+     * @param cliente
+     */
+<span class="nc" id="L31">    public ClienteWinx(Cliente cliente){</span>
+<span class="nc" id="L32">        this.nome = cliente.getNome();</span>
+<span class="nc" id="L33">        this.cpf = cliente.getCpf();</span>
+<span class="nc" id="L34">        this.pontosDeCompra = ((ClienteWinx) cliente).getPontosDeCompra();</span>
+<span class="nc" id="L35">    }</span>
+
+    public int getPontosDeCompra() {
+<span class="fc" id="L38">        return pontosDeCompra;</span>
+    }
+
+    /**
+     * Método responsável por converter pontos de compra em saldo.
+     */
+    public void obterPontosDeCompra(){
+<span class="nc" id="L45">        this.pontosDeCompra = this.pontosDeCompra + 1;</span>
+<span class="nc" id="L46">    }</span>
+
+    /**
+     * Método responsável por converter os pontos do ClienteWinx em saldo na conta.
+     * @param conta
+     */
+    public void converterPontosEmSaldo(Conta conta){
+<span class="nc" id="L53">        float saldoConvertido = this.pontosDeCompra * this.BONUSDECOMPRA;</span>
+<span class="nc" id="L54">        conta.setSaldo(saldoConvertido);</span>
+<span class="nc" id="L55">        this.pontosDeCompra = 0;</span>
+<span class="nc" id="L56">        Movimentacao movimentacao = new Movimentacao(saldoConvertido, Movimentacao.TipoDaMovimentacao.ENTRADA);</span>
+<span class="nc" id="L57">        conta.setExtrato(movimentacao);</span>
+<span class="nc" id="L58">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

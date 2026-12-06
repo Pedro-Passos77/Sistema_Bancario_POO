@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JUnit Jupiter" tests="68" skipped="0" failures="0" errors="0" time="0.692" hostname="60ff78aff8f8" timestamp="2026-12-06T00:41:32">
+<properties>
+<property name="file.encoding" value="UTF-8"/>
+<property name="file.separator" value="/"/>
+<property name="java.class.path" value="/workspace/scratch/3b077ffeadf0/grupo7/build/classes:/workspace/scratch/3b077ffeadf0/grupo7/build/test-classes:/workspace/scratch/3b077ffeadf0/grupo7/ferramentas/junit-platform-console-standalone-1.10.2.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/mockito-core-5.12.0.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/byte-buddy-1.14.15.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/byte-buddy-agent-1.14.15.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/objenesis-3.3.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/org.jacoco.agent-0.8.12-runtime.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/org.jacoco.cli-0.8.12-nodeps.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/pitest-1.17.4.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/pitest-entry-1.17.4.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/pitest-command-line-1.17.4.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/pitest-junit5-plugin-1.2.2.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/commons-text-1.12.0.jar:/workspace/scratch/3b077ffeadf0/grupo7/entrega2/lib/commons-lang3-3.14.0.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/commons-codec-1.15.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/httpcore-nio-4.4.15.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/plexus-utils-1.5.1.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/spring-boot-jarmode-layertools-2.6.4.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/httpclient-4.5.13.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/unirest-java-3.13.7.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/httpasyncclient-4.1.5.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/json-simple-1.1.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/httpcore-4.4.15.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/gson-2.8.9.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/maven-artifact-2.0.9.jar:/workspace/scratch/3b077ffeadf0/grupo7/build/lib/httpmime-4.5.13.jar"/>
+<property name="java.class.version" value="65.0"/>
+<property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
+<property name="java.io.tmpdir" value="/tmp"/>
+<property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
+<property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+<property name="java.runtime.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+<property name="java.specification.name" value="Java Platform API Specification"/>
+<property name="java.specification.vendor" value="Oracle Corporation"/>
+<property name="java.specification.version" value="21"/>
+<property name="java.vendor" value="Debian"/>
+<property name="java.vendor.url" value="https://tracker.debian.org/openjdk-21"/>
+<property name="java.vendor.url.bug" value="https://bugs.debian.org/openjdk-21"/>
+<property name="java.version" value="21.0.13.1"/>
+<property name="java.version.date" value="2026-11-17"/>
+<property name="java.vm.compressedOopsMode" value="Zero based"/>
+<property name="java.vm.info" value="mixed mode, sharing"/>
+<property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+<property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+<property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+<property name="java.vm.specification.version" value="21"/>
+<property name="java.vm.vendor" value="Debian"/>
+<property name="java.vm.version" value="21.0.13.1+2-1-deb13u1-Debian"/>
+<property name="jdk.debug" value="release"/>
+<property name="line.separator" value="
+"/>
+<property name="native.encoding" value="UTF-8"/>
+<property name="os.arch" value="amd64"/>
+<property name="os.name" value="Linux"/>
+<property name="os.version" value="6.18.64"/>
+<property name="path.separator" value=":"/>
+<property name="stderr.encoding" value="UTF-8"/>
+<property name="stdout.encoding" value="UTF-8"/>
+<property name="sun.arch.data.model" value="64"/>
+<property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+<property name="sun.cpu.endian" value="little"/>
+<property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+<property name="sun.java.command" value="org.junit.platform.console.ConsoleLauncher execute --scan-class-path=/workspace/scratch/3b077ffeadf0/grupo7/build/test-classes --include-engine=junit-jupiter --disable-ansi-colors --reports-dir=entrega2/evidencias/junit"/>
+<property name="sun.java.launcher" value="SUN_STANDARD"/>
+<property name="sun.jnu.encoding" value="UTF-8"/>
+<property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+<property name="user.dir" value="/workspace/scratch/3b077ffeadf0/grupo7"/>
+<property name="user.home" value="/home/agent"/>
+<property name="user.language" value="en"/>
+<property name="user.name" value="agent"/>
+<property name="user.timezone" value="America/Sao_Paulo"/>
+</properties>
+<testcase name="limiteZeroEhValido()" classname="br.winxbank.sistemabancario.CartaoLimitesTest" time="0.008">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoLimitesTest]/[method:limiteZeroEhValido()]
+display-name: limiteZeroEhValido()
+]]></system-out>
+</testcase>
+<testcase name="testChecarCpf_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testChecarCpf_3()]
+display-name: testChecarCpf_3()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_5()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_5()]
+display-name: testCadastrarCliente_5()
+]]></system-out>
+</testcase>
+<testcase name="u10_fatura_paga_nao_gera_receita()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u10_fatura_paga_nao_gera_receita()]
+display-name: u10_fatura_paga_nao_gera_receita()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_7()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_7()]
+display-name: testCadastrarCliente_7()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestPrintarListaDeClientes_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestPrintarListaDeClientes_2()]
+display-name: integrationTestPrintarListaDeClientes_2()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.021">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_1()]
+display-name: testCadastrarCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_3()]
+display-name: testCadastrarCliente_3()
+]]></system-out>
+</testcase>
+<testcase name="u08_pagamento_total_impede_juros()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u08_pagamento_total_impede_juros()]
+display-name: u08_pagamento_total_impede_juros()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestCadastrarCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestCadastrarCliente_2()]
+display-name: integrationTestCadastrarCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="u11_ajuste_do_limite_permite_compra_maior()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u11_ajuste_do_limite_permite_compra_maior()]
+display-name: u11_ajuste_do_limite_permite_compra_maior()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarDetalhesDoCliente_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarDetalhesDoCliente_3()]
+display-name: testVisualizarDetalhesDoCliente_3()
+]]></system-out>
+</testcase>
+<testcase name="testChecarCpf_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testChecarCpf_1()]
+display-name: testChecarCpf_1()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarDetalhesDoCliente_5()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarDetalhesDoCliente_5()]
+display-name: testVisualizarDetalhesDoCliente_5()
+]]></system-out>
+</testcase>
+<testcase name="testAtualizarCliente_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testAtualizarCliente_3()]
+display-name: testAtualizarCliente_3()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestVisualizarContas_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestVisualizarContas_2()]
+display-name: integrationTestVisualizarContas_2()
+]]></system-out>
+</testcase>
+<testcase name="testAtualizarCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testAtualizarCliente_1()]
+display-name: testAtualizarCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testRemoverCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRemoverCliente_2()]
+display-name: testRemoverCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestAtualizarCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestAtualizarCliente_1()]
+display-name: integrationTestAtualizarCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarContas_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarContas_2()]
+display-name: testVisualizarContas_2()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestRetornarCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestRetornarCliente_1()]
+display-name: integrationTestRetornarCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestVisualizarDetalhesDoCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestVisualizarDetalhesDoCliente_2()]
+display-name: integrationTestVisualizarDetalhesDoCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="u04_compra_acima_do_limite_nao_altera_fatura()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u04_compra_acima_do_limite_nao_altera_fatura()]
+display-name: u04_compra_acima_do_limite_nao_altera_fatura()
+]]></system-out>
+</testcase>
+<testcase name="testRetornarCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRetornarCliente_1()]
+display-name: testRetornarCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testPrintarListaDeClientes_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.003">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testPrintarListaDeClientes_3()]
+display-name: testPrintarListaDeClientes_3()
+]]></system-out>
+</testcase>
+<testcase name="testRetornarCliente_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRetornarCliente_3()]
+display-name: testRetornarCliente_3()
+]]></system-out>
+</testcase>
+<testcase name="testPrintarListaDeClientes_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.02">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testPrintarListaDeClientes_1()]
+display-name: testPrintarListaDeClientes_1()
+]]></system-out>
+</testcase>
+<testcase name="u16_compra_recusada_nao_adia_vencimento()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u16_compra_recusada_nao_adia_vencimento()]
+display-name: u16_compra_recusada_nao_adia_vencimento()
+]]></system-out>
+</testcase>
+<testcase name="u06_compra_que_ultrapassa_limite_preserva_fatura()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u06_compra_que_ultrapassa_limite_preserva_fatura()]
+display-name: u06_compra_que_ultrapassa_limite_preserva_fatura()
+]]></system-out>
+</testcase>
+<testcase name="u17_compra_negativa_deve_ser_rejeitada()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u17_compra_negativa_deve_ser_rejeitada()]
+display-name: u17_compra_negativa_deve_ser_rejeitada()
+]]></system-out>
+</testcase>
+<testcase name="receitaDeJurosIsoladaDoBanco()" classname="br.winxbank.sistemabancario.CartaoLimitesTest" time="0.405">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoLimitesTest]/[method:receitaDeJurosIsoladaDoBanco()]
+display-name: receitaDeJurosIsoladaDoBanco()
+]]></system-out>
+</testcase>
+<testcase name="u05_compras_acumuladas_ate_olimite()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u05_compras_acumuladas_ate_olimite()]
+display-name: u05_compras_acumuladas_ate_olimite()
+]]></system-out>
+</testcase>
+<testcase name="u14_juros_de1275_por_cento()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u14_juros_de1275_por_cento()]
+display-name: u14_juros_de1275_por_cento()
+]]></system-out>
+</testcase>
+<testcase name="naoAceitaValoresNaoFinitos()" classname="br.winxbank.sistemabancario.CartaoLimitesTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoLimitesTest]/[method:naoAceitaValoresNaoFinitos()]
+display-name: naoAceitaValoresNaoFinitos()
+]]></system-out>
+</testcase>
+<testcase name="u15_juros_na_virada_do_ano()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u15_juros_na_virada_do_ano()]
+display-name: u15_juros_na_virada_do_ano()
+]]></system-out>
+</testcase>
+<testcase name="compraQueCompletaOLimite()" classname="br.winxbank.sistemabancario.CartaoLimitesTest" time="0.014">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoLimitesTest]/[method:compraQueCompletaOLimite()]
+display-name: compraQueCompletaOLimite()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_4()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.02">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_4()]
+display-name: testCadastrarCliente_4()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestPrintarListaDeClientes_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestPrintarListaDeClientes_1()]
+display-name: integrationTestPrintarListaDeClientes_1()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestRemoverCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestRemoverCliente_1()]
+display-name: integrationTestRemoverCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testChecarCpf_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testChecarCpf_2()]
+display-name: testChecarCpf_2()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_6()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_6()]
+display-name: testCadastrarCliente_6()
+]]></system-out>
+</testcase>
+<testcase name="testCadastrarCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.062">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testCadastrarCliente_2()]
+display-name: testCadastrarCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestVisualizarDetalhesDoCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestVisualizarDetalhesDoCliente_1()]
+display-name: integrationTestVisualizarDetalhesDoCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarDetalhesDoCliente_6()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarDetalhesDoCliente_6()]
+display-name: testVisualizarDetalhesDoCliente_6()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestCadastrarCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestCadastrarCliente_1()]
+display-name: integrationTestCadastrarCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="u18_limite_negativo_deve_ser_rejeitado()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u18_limite_negativo_deve_ser_rejeitado()]
+display-name: u18_limite_negativo_deve_ser_rejeitado()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarDetalhesDoCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarDetalhesDoCliente_2()]
+display-name: testVisualizarDetalhesDoCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestChecarCpf_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestChecarCpf_1()]
+display-name: integrationTestChecarCpf_1()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarDetalhesDoCliente_4()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarDetalhesDoCliente_4()]
+display-name: testVisualizarDetalhesDoCliente_4()
+]]></system-out>
+</testcase>
+<testcase name="testAtualizarCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testAtualizarCliente_2()]
+display-name: testAtualizarCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="integrationTestVisualizarContas_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesIntegrationTest]/[method:integrationTestVisualizarContas_1()]
+display-name: integrationTestVisualizarContas_1()
+]]></system-out>
+</testcase>
+<testcase name="testRemoverCliente_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRemoverCliente_3()]
+display-name: testRemoverCliente_3()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarContas_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarContas_1()]
+display-name: testVisualizarContas_1()
+]]></system-out>
+</testcase>
+<testcase name="testRemoverCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRemoverCliente_1()]
+display-name: testRemoverCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarContas_3()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.007">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarContas_3()]
+display-name: testVisualizarContas_3()
+]]></system-out>
+</testcase>
+<testcase name="u03_compra_no_limite()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u03_compra_no_limite()]
+display-name: u03_compra_no_limite()
+]]></system-out>
+</testcase>
+<testcase name="u09_mes_da_compra_sem_juros()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u09_mes_da_compra_sem_juros()]
+display-name: u09_mes_da_compra_sem_juros()
+]]></system-out>
+</testcase>
+<testcase name="testRetornarCliente_4()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRetornarCliente_4()]
+display-name: testRetornarCliente_4()
+]]></system-out>
+</testcase>
+<testcase name="testPrintarListaDeClientes_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.019">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testPrintarListaDeClientes_2()]
+display-name: testPrintarListaDeClientes_2()
+]]></system-out>
+</testcase>
+<testcase name="u01_cartao_novo_tem_fatura_zero()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u01_cartao_novo_tem_fatura_zero()]
+display-name: u01_cartao_novo_tem_fatura_zero()
+]]></system-out>
+</testcase>
+<testcase name="testRetornarCliente_2()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testRetornarCliente_2()]
+display-name: testRetornarCliente_2()
+]]></system-out>
+</testcase>
+<testcase name="u02_compra_abaixo_do_limite()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u02_compra_abaixo_do_limite()]
+display-name: u02_compra_abaixo_do_limite()
+]]></system-out>
+</testcase>
+<testcase name="testVisualizarDetalhesDoCliente_1()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testVisualizarDetalhesDoCliente_1()]
+display-name: testVisualizarDetalhesDoCliente_1()
+]]></system-out>
+</testcase>
+<testcase name="u13_construtor_de_persistencia_preserva_fatura()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u13_construtor_de_persistencia_preserva_fatura()]
+display-name: u13_construtor_de_persistencia_preserva_fatura()
+]]></system-out>
+</testcase>
+<testcase name="u19_juros_nao_devem_duplicar_no_mesmo_mes()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u19_juros_nao_devem_duplicar_no_mesmo_mes()]
+display-name: u19_juros_nao_devem_duplicar_no_mesmo_mes()
+]]></system-out>
+</testcase>
+<testcase name="u12_movimentacao_registra_receita()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u12_movimentacao_registra_receita()]
+display-name: u12_movimentacao_registra_receita()
+]]></system-out>
+</testcase>
+<testcase name="testPrintarListaDeClientes_4()" classname="br.winxbank.sistemaclientes.RegistroDeClientesTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemaclientes.RegistroDeClientesTest]/[method:testPrintarListaDeClientes_4()]
+display-name: testPrintarListaDeClientes_4()
+]]></system-out>
+</testcase>
+<testcase name="u07_pagamento_parcial()" classname="br.winxbank.sistemabancario.CartaoCreditoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:br.winxbank.sistemabancario.CartaoCreditoTest]/[method:u07_pagamento_parcial()]
+display-name: u07_pagamento_parcial()
+]]></system-out>
+</testcase>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]
+display-name: JUnit Jupiter
+]]></system-out>
+</testsuite>
