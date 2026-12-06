@@ -6,7 +6,7 @@
 
 [Relatório completo em PDF](entrega2/Grupo7-Entrega2.pdf) · [Versão editável para Google Docs](entrega2/Grupo7-Entrega2.odt) · [Requisitos de qualidade](entrega2/qualidade.md) · [Relatório de testes e inspeção](entrega2/relatorio.md)
 
-A suíte passou nos 69 casos de unidade e integração e nos dois cenários de sistema. As duas classes superaram 80% tanto em arestas quanto em mutação.
+Os relatórios e as evidências abaixo registram a versão anterior à restauração, no commit [`aa0cf8a`](https://github.com/Pedro-Passos77/Sistema_Bancario_POO/tree/aa0cf8a). Na versão atual, `RegistroDeClientes.java` e `pom.xml` voltaram ao estado de [`9a4b8b1`](https://github.com/Pedro-Passos77/Sistema_Bancario_POO/tree/9a4b8b1), com os testes originais preservados. A reexecução registrou 65 de 69 testes aprovados; três testes unitários e um de integração falharam por esperarem o significado inverso do retorno de `checarCpf()`. Os números anteriores de cobertura e mutação não foram recalculados para esta versão.
 
 **Classes sob teste e correções:** [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) · [RegistroDeClientes.java](winxbank/src/br/winxbank/sistemaclientes/RegistroDeClientes.java) · [Cliente.java](winxbank/src/br/winxbank/sistemaclientes/Cliente.java) · [Banco.java](winxbank/src/br/winxbank/sistemabancario/Banco.java) · [RandomNumberGenerator.java](winxbank/src/br/winxbank/random/RandomNumberGenerator.java)
 
