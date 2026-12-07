@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroDeClientes.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemaclientes</a> &gt; <span class="el_source">RegistroDeClientes.java</span></div><h1>RegistroDeClientes.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemaclientes;
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegistroDeClientes.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">winxbank</a> &gt; <a href="index.source.html" class="el_package">br.winxbank.sistemaclientes</a> &gt; <span class="el_source">RegistroDeClientes.java</span></div><h1>RegistroDeClientes.java</h1><pre class="source lang-java linenums">package br.winxbank.sistemaclientes;
 
 import br.winxbank.sistemabancario.*;
 
@@ -27,7 +27,7 @@ import java.text.DecimalFormat;
 <span class="fc" id="L27">        System.out.println(&quot;Digite o cpf:&quot;);</span>
 <span class="fc" id="L28">        String cpf = sc.nextLine();</span>
 <span class="fc" id="L29">        boolean cpfExistente = checarCpf(cpf);</span>
-<span class="fc bfc" id="L30" title="All 2 branches covered.">        if(!cpfExistente){</span>
+<span class="pc bpc" id="L30" title="1 of 4 branches missed.">        if(cpfExistente || clientes.isEmpty()){</span>
 <span class="fc" id="L31">            Cliente cliente = new Cliente(nome, cpf);</span>
 <span class="fc" id="L32">            Conta conta = Banco.getInstancia().abrirNovaConta();</span>
 <span class="fc" id="L33">            cliente.setContas(conta);</span>
@@ -92,10 +92,10 @@ import java.text.DecimalFormat;
     public boolean checarCpf(String cpf){
 <span class="fc bfc" id="L93" title="All 2 branches covered.">        for (Cliente cliente : clientes){</span>
 <span class="fc bfc" id="L94" title="All 2 branches covered.">            if(cliente.cpf.equals(cpf)){</span>
-<span class="fc" id="L95">                return true;</span>
+<span class="fc" id="L95">                return false;</span>
             }
-        }
-<span class="fc" id="L98">        return false;</span>
+<span class="fc" id="L97">        }</span>
+<span class="fc" id="L98">        return true;</span>
     }
 
     /**
@@ -106,11 +106,11 @@ import java.text.DecimalFormat;
 <span class="fc bfc" id="L106" title="All 2 branches covered.">        for(Conta conta : cliente.getContas()){</span>
 <span class="fc bfc" id="L107" title="All 2 branches covered.">            if(conta.getClass() == ContaPoupanca.class){</span>
 <span class="fc" id="L108">                System.out.println(&quot;[ Conta&quot; + ((ContaPoupanca) conta).getTipoDaConta() + &quot; no: &quot; + conta.getNumeroConta() + &quot; | Saldo: &quot; + new DecimalFormat(&quot;0.00&quot;).format( conta.getSaldo()) + &quot; | DividaEmprestimo: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getDividaDeEmprestimo()) + &quot; | Cartao Debito no: &quot; + conta.getCartao().getNumero() +&quot;| csv: &quot;+ conta.getCartao().getCsv() + &quot; ]&quot;);</span>
-<span class="fc" id="L109">            }</span>
+            }
             else{
 <span class="fc" id="L111">                System.out.println(&quot;[ Conta&quot; + ((ContaCorrente) conta).getTipoDaConta() + &quot;no: &quot; + conta.getNumeroConta() + &quot; | Saldo: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getSaldo()) + &quot; | DividaEmprestimo: &quot; + new DecimalFormat(&quot;0.00&quot;).format(conta.getDividaDeEmprestimo()) + &quot; | Cartao Debito no: &quot; + conta.getCartao().getNumero() +&quot;| csv: &quot;+ conta.getCartao().getCsv() + &quot; | Cartao Credito no: &quot; + ((ContaCorrente) conta).getCartaoCredito().getNumero() + &quot;| csv: &quot;+ ((ContaCorrente) conta).getCartaoCredito().getCsv() + &quot;| fatura: &quot;+  new DecimalFormat(&quot;0.00&quot;).format(((ContaCorrente) conta).getCartaoCredito().getFatura()) +&quot; ]&quot;);</span>
             }
-        }
+<span class="fc" id="L113">        }</span>
 <span class="fc" id="L114">    }</span>
 
     /**
@@ -122,12 +122,12 @@ import java.text.DecimalFormat;
 <span class="fc bfc" id="L122" title="All 4 branches covered.">            if(cliente.getClass() == ClienteWinx.class &amp;&amp; cliente.cpf.equals(cpf)){</span>
 <span class="fc" id="L123">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot; | CPF: &quot; + cliente.getCpf() + &quot; | Pontos por compra: &quot; + ((ClienteWinx) cliente).getPontosDeCompra() + &quot;\nContas:&quot;);</span>
 <span class="fc" id="L124">                visualizarContas(cliente);</span>
-<span class="fc" id="L125">            }</span>
+            }
 <span class="fc bfc" id="L126" title="All 4 branches covered.">            else if(cliente.getClass() == Cliente.class &amp;&amp; cliente.cpf.equals(cpf)){</span>
 <span class="fc" id="L127">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot;| CPF: &quot; + cliente.getCpf() + &quot;\nContas:&quot;);</span>
 <span class="fc" id="L128">                visualizarContas(cliente);</span>
             }
-        }
+<span class="fc" id="L130">        }</span>
 <span class="fc" id="L131">    }</span>
 
     /**
@@ -143,7 +143,7 @@ import java.text.DecimalFormat;
 <span class="fc bfc" id="L143" title="All 2 branches covered.">            else if (cliente.cpf.equals(cpf)) {</span>
 <span class="fc" id="L144">                return cliente;</span>
             }
-        }
+<span class="fc" id="L146">        }</span>
 <span class="fc" id="L147">        return null;</span>
     }
 
@@ -155,7 +155,7 @@ import java.text.DecimalFormat;
 <span class="fc bfc" id="L155" title="All 2 branches covered.">        for(Cliente cliente : clientes){</span>
 <span class="fc bfc" id="L156" title="All 2 branches covered.">            if(cliente.getClass() == ClienteWinx.class){</span>
 <span class="fc" id="L157">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot; | CPF: &quot; + cliente.getCpf() + &quot; | Pontos por compra: &quot; + ((ClienteWinx) cliente).getPontosDeCompra() + &quot;\nContas:&quot;);</span>
-<span class="fc" id="L158">            }</span>
+            }
 <span class="fc bfc" id="L159" title="All 2 branches covered.">            else if(cliente.getClass() == Cliente.class){</span>
 <span class="fc" id="L160">                System.out.println(&quot;Nome: &quot; + cliente.getNome() + &quot;| CPF: &quot; + cliente.getCpf() + &quot;\nContas:&quot;);</span>
 
@@ -163,7 +163,7 @@ import java.text.DecimalFormat;
 <span class="fc" id="L163">            visualizarContas(cliente);</span>
 <span class="fc" id="L164">            System.out.println(&quot;------------------------------------------------&quot;);</span>
 
-        }
+<span class="fc" id="L166">        }</span>
 <span class="fc" id="L167">    }</span>
 
     /**

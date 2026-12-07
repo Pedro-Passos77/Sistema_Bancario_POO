@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">br.winxbank</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package br.winxbank;
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">winxbank</a> &gt; <a href="index.source.html" class="el_package">br.winxbank</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package br.winxbank;
 
 import br.winxbank.exception.*;
 import br.winxbank.repository.ArquivoBanco;
@@ -40,7 +40,7 @@ import java.util.Scanner;
 <span class="nc" id="L40">                    System.out.println(&quot;Mes atual: &quot; + Ano.getInstancia().getMesAtual());</span>
 <span class="nc" id="L41">                    System.out.println(&quot;          Bem-vindo ao WinxBank!\n      Ola, &quot;+ clienteAtual.getNome() + &quot; Digite o que deseja fazer:\n----------------- MENU INICIAL ----------------- \n0 - (encerrar programa) \n1 - (criar um usuario) \n2 - (logar em um usuario)\n--------------------- MENU ---------------------\n3 - (abrir conta)\n4 - (fechar conta)\n5 - (apagar usuario)\n6 - (depositar)\n7 - (comprar)\n8 - (fazer pix)\n9 - (sacar)\n10 - (pagar fatura)\n11 - (ajustar limite)\n12 - (pagar parcela emprestimo)\n13 - (requisitar emprestimo)\n14 - (converter pontos em saldo)\n15 - (gerar extrato)\n16 - (gerar informe rendimento)\n17 - (exibir clientes)\n18 - (limpar clientes)\n19 - (visualizar dados do banco)&quot;);</span>
 
-<span class="nc" id="L43">                }</span>
+                }
 <span class="nc bnc" id="L44" title="All 2 branches missed.">                else if(clienteAtual.getNome() == null){</span>
 <span class="nc" id="L45">                    System.out.println(&quot;------------------------------------------------&quot;);</span>
 <span class="nc" id="L46">                    System.out.println(&quot;Mes atual: &quot; + Ano.getInstancia().getMesAtual());</span>
@@ -65,14 +65,14 @@ import java.util.Scanner;
 <span class="nc bnc" id="L65" title="All 2 branches missed.">                                if(cliente.getClass() == ClienteWinx.class){</span>
 <span class="nc" id="L66">                                    clienteAtual = new ClienteWinx(cliente);</span>
 <span class="nc" id="L67">                                    clienteAtual.setContas(cliente.getContas());</span>
-<span class="nc" id="L68">                                }</span>
+                                }
                                 else{
 <span class="nc" id="L70">                                    clienteAtual = new Cliente(cliente);</span>
 <span class="nc" id="L71">                                    clienteAtual.setContas(cliente.getContas());</span>
                                 }
 <span class="nc" id="L73">                            }catch (NullPointerException e){</span>
 <span class="nc" id="L74">                                System.out.println(&quot;Cliente inexistente.&quot;);</span>
-                            }
+<span class="nc" id="L75">                            }</span>
 <span class="nc" id="L76">                            break;</span>
                         // --------------------- MENU --------------------- OBS: Depois de haver usuario logado
                         case 3: // ABRIR CONTA
@@ -101,7 +101,7 @@ import java.util.Scanner;
                                 }
 <span class="nc" id="L102">                            }catch (YouAreNotLoggedInException e){</span>
 <span class="nc" id="L103">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L104">                            }</span>
 <span class="nc" id="L105">                            break;</span>
                         case 4: // FECHAR CONTA
                             try {
@@ -113,7 +113,7 @@ import java.util.Scanner;
 <span class="nc" id="L113">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L114">                            }catch (BankAccountNotFoundException | YouAreNotLoggedInException e){</span>
 <span class="nc" id="L115">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L116">                            }</span>
 <span class="nc" id="L117">                            break;</span>
                         case 5: // APAGAR USUARIO
                             try {
@@ -124,7 +124,7 @@ import java.util.Scanner;
 <span class="nc" id="L124">                                clienteAtual = new Cliente();</span>
 <span class="nc" id="L125">                            }catch (YouAreNotLoggedInException e){</span>
 <span class="nc" id="L126">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L127">                            }</span>
 <span class="nc" id="L128">                            break;</span>
                         case 6: // DEPOSITAR
                             try {
@@ -147,7 +147,7 @@ import java.util.Scanner;
 <span class="nc" id="L147">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L148">                            }catch (BankAccountNotFoundException | YouAreNotLoggedInException e){</span>
 <span class="nc" id="L149">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L150">                            }</span>
 <span class="nc" id="L151">                            break;</span>
                         case 7: // COMPRAR
                             try {
@@ -176,7 +176,7 @@ import java.util.Scanner;
 
 <span class="nc" id="L177">                            }catch (BankAccountNotFoundException | ValueIsHigherThanBalanceException | YouAreNotLoggedInException e){</span>
 <span class="nc" id="L178">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L179">                            }</span>
 <span class="nc" id="L180">                            break;</span>
                         case 8: // FAZER PIX
                             try {
@@ -218,7 +218,7 @@ import java.util.Scanner;
 <span class="nc" id="L218">                                RegistroDeClientes.getInstancia().atualizarCliente(cliente2);</span>
 <span class="nc" id="L219">                            }catch (ClientNotFoundException | BankAccountNotFoundException | YouAreNotLoggedInException | ValueIsHigherThanBalanceException e){</span>
 <span class="nc" id="L220">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L221">                            }</span>
 <span class="nc" id="L222">                            break;</span>
                         case 9: // SACAR
                             try {
@@ -243,7 +243,7 @@ import java.util.Scanner;
 <span class="nc" id="L243">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L244">                            }catch (BankAccountNotFoundException | ValueIsHigherThanBalanceException | YouAreNotLoggedInException e){</span>
 <span class="nc" id="L245">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L246">                            }</span>
 <span class="nc" id="L247">                            break;</span>
                         case 10: // PAGAR FATURA
                             try{
@@ -268,7 +268,7 @@ import java.util.Scanner;
 <span class="nc" id="L268">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L269">                            }catch (BankAccountNotFoundException | BankAccountIsNotCurrentAccountException | YouAreNotLoggedInException e){</span>
 <span class="nc" id="L270">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L271">                            }</span>
 <span class="nc" id="L272">                            break;</span>
                         case 11: // AJUSTAR LIMITE
                             try{
@@ -288,7 +288,7 @@ import java.util.Scanner;
 <span class="nc" id="L288">                                ((ContaCorrente) conta).getCartaoCredito().ajustarLimite();</span>
 <span class="nc" id="L289">                            }catch (BankAccountNotFoundException | BankAccountIsNotCurrentAccountException | YouAreNotLoggedInException e){</span>
 <span class="nc" id="L290">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L291">                            }</span>
 <span class="nc" id="L292">                            break;</span>
                         case 12: // PAGAR PARCELA DE EMPRESTIMO
                             try {
@@ -310,7 +310,7 @@ import java.util.Scanner;
 <span class="nc" id="L310">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L311">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException e){</span>
 <span class="nc" id="L312">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L313">                            }</span>
 <span class="nc" id="L314">                            break;</span>
                         case 13: // REQUISITAR EMPRESTIMO
                             try {
@@ -330,7 +330,7 @@ import java.util.Scanner;
 <span class="nc" id="L330">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L331">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException e){</span>
 <span class="nc" id="L332">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L333">                            }</span>
 <span class="nc" id="L334">                            break;</span>
                         case 14: // CONVERTER PONTOS EM SALDO
                             try{
@@ -354,7 +354,7 @@ import java.util.Scanner;
 <span class="nc" id="L354">                                RegistroDeClientes.getInstancia().atualizarCliente(clienteAtual);</span>
 <span class="nc" id="L355">                            }catch (YouAreNotLoggedInException | ClientFoundIsNotClientWinxException | NotEnaughPurchasePoints | BankAccountNotFoundException e){</span>
 <span class="nc" id="L356">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L357">                            }</span>
 <span class="nc" id="L358">                            break;</span>
                         case 15: // GERAR EXTRATO
                             try {
@@ -371,7 +371,7 @@ import java.util.Scanner;
 <span class="nc" id="L371">                                conta.gerarExtrato();</span>
 <span class="nc" id="L372">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException e){</span>
 <span class="nc" id="L373">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L374">                            }</span>
 <span class="nc" id="L375">                            break;</span>
                         case 16: // GERAR INFORME DE RENDIMENTO
                             try {
@@ -392,11 +392,11 @@ import java.util.Scanner;
 <span class="nc" id="L392">                                    ((ContaPoupanca) conta).gerarInformeRendimento();</span>
 <span class="nc" id="L393">                                }catch (ClassCastException e){</span>
 <span class="nc" id="L394">                                    System.out.println(&quot;Conta bancaria nao e poupanca.&quot;);</span>
-                                }
+<span class="nc" id="L395">                                }</span>
 
 <span class="nc" id="L397">                            }catch (YouAreNotLoggedInException | BankAccountNotFoundException | BankAccountIsNotSavingsAccountException e){</span>
 <span class="nc" id="L398">                                System.out.println(e.getMessage());</span>
-                            }
+<span class="nc" id="L399">                            }</span>
 <span class="nc" id="L400">                            break;</span>
                         case 17: // EXIBIR LISTA DE CLIENTES
 <span class="nc" id="L402">                            RegistroDeClientes.getInstancia().printarListaDeClientes();</span>
@@ -417,7 +417,7 @@ import java.util.Scanner;
 <span class="nc" id="L417">                    ArquivoDeMesAtual.getInstancia().escreverMesAtual();</span>
 <span class="nc" id="L418">                    ArquivoBanco.getInstancia().atualizarArquivo(Banco.getInstancia());</span>
                 }
-            }
+<span class="nc" id="L420">            }</span>
 <span class="nc" id="L421">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
