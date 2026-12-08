@@ -6,6 +6,9 @@
 
 [Relatório de testes](https://docs.google.com/document/d/1SkjH0Ri0cTIRSyWG6qVwLUlsbGpjotKei08JMZd7R1M)
 
+[Slides de apresentação](https://github.com/Pedro-Passos77/Sistema_Bancario_POO/blob/main/entrega2/Qualidade%20de%20Software%20Entrega%202.pdf)
+
+
 **Classes sob teste e correções:** 
 Pedro:
 Classe testada: [CartaoCredito.java](winxbank/src/br/winxbank/sistemabancario/CartaoCredito.java) 
